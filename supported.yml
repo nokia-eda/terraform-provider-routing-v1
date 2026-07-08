@@ -1,0 +1,102 @@
+datasources:
+  - model_name: app_group
+    oas_endpoint: /apps/routing.eda.nokia.com
+    oas_schema: AppGroup
+  - model_name: resource_list
+    oas_endpoint: /apps/routing.eda.nokia.com/v1
+    oas_schema: ResourceList
+  - model_name: default_interface_list
+    oas_endpoint: /apps/routing.eda.nokia.com/v1/namespaces/{namespace}/defaultinterfaces
+    oas_schema: com.nokia.eda.routing.v1.DefaultInterfaceList
+  - model_name: default_interface
+    oas_endpoint: /apps/routing.eda.nokia.com/v1/namespaces/{namespace}/defaultinterfaces/{name}
+    oas_schema: com.nokia.eda.routing.v1.DefaultInterface
+  - model_name: default_router_list
+    oas_endpoint: /apps/routing.eda.nokia.com/v1/namespaces/{namespace}/defaultrouters
+    oas_schema: com.nokia.eda.routing.v1.DefaultRouterList
+  - model_name: default_router
+    oas_endpoint: /apps/routing.eda.nokia.com/v1/namespaces/{namespace}/defaultrouters/{name}
+    oas_schema: com.nokia.eda.routing.v1.DefaultRouter
+  - model_name: drain_list
+    oas_endpoint: /apps/routing.eda.nokia.com/v1/namespaces/{namespace}/drains
+    oas_schema: com.nokia.eda.routing.v1.DrainList
+  - model_name: drain
+    oas_endpoint: /apps/routing.eda.nokia.com/v1/namespaces/{namespace}/drains/{name}
+    oas_schema: com.nokia.eda.routing.v1.Drain
+  - model_name: system_interface_list
+    oas_endpoint: /apps/routing.eda.nokia.com/v1/namespaces/{namespace}/systeminterfaces
+    oas_schema: com.nokia.eda.routing.v1.SystemInterfaceList
+  - model_name: system_interface
+    oas_endpoint: /apps/routing.eda.nokia.com/v1/namespaces/{namespace}/systeminterfaces/{name}
+    oas_schema: com.nokia.eda.routing.v1.SystemInterface
+  - model_name: attachment_lookup_list
+    oas_endpoint: /workflows/v1/routing.eda.nokia.com/v1/namespaces/{namespace}/attachmentlookups
+    oas_schema: com.nokia.eda.routing.v1.AttachmentLookupList
+  - model_name: attachment_lookup
+    oas_endpoint: /workflows/v1/routing.eda.nokia.com/v1/namespaces/{namespace}/attachmentlookups/{name}
+    oas_schema: com.nokia.eda.routing.v1.AttachmentLookup
+  - model_name: workflow_get_inputs_resp_elem
+    oas_endpoint: /workflows/v1/routing.eda.nokia.com/v1/namespaces/{namespace}/attachmentlookups/{name}/_input
+    oas_schema: WorkflowGetInputsRespElem
+  - model_name: route_lookup_list
+    oas_endpoint: /workflows/v1/routing.eda.nokia.com/v1/namespaces/{namespace}/routelookups
+    oas_schema: com.nokia.eda.routing.v1.RouteLookupList
+  - model_name: route_lookup
+    oas_endpoint: /workflows/v1/routing.eda.nokia.com/v1/namespaces/{namespace}/routelookups/{name}
+    oas_schema: com.nokia.eda.routing.v1.RouteLookup
+  - model_name: route_trace_list
+    oas_endpoint: /workflows/v1/routing.eda.nokia.com/v1/namespaces/{namespace}/routetraces
+    oas_schema: com.nokia.eda.routing.v1.RouteTraceList
+  - model_name: route_trace
+    oas_endpoint: /workflows/v1/routing.eda.nokia.com/v1/namespaces/{namespace}/routetraces/{name}
+    oas_schema: com.nokia.eda.routing.v1.RouteTrace
+  - model_name: system_ping_list
+    oas_endpoint: /workflows/v1/routing.eda.nokia.com/v1/namespaces/{namespace}/systempings
+    oas_schema: com.nokia.eda.routing.v1.SystemPingList
+  - model_name: system_ping
+    oas_endpoint: /workflows/v1/routing.eda.nokia.com/v1/namespaces/{namespace}/systempings/{name}
+    oas_schema: com.nokia.eda.routing.v1.SystemPing
+
+resources:
+  - model_name: default_interface
+    oas_endpoint: /apps/routing.eda.nokia.com/v1/namespaces/{namespace}/defaultinterfaces
+    oas_schema: com.nokia.eda.routing.v1.DefaultInterface
+  - model_name: default_router
+    oas_endpoint: /apps/routing.eda.nokia.com/v1/namespaces/{namespace}/defaultrouters
+    oas_schema: com.nokia.eda.routing.v1.DefaultRouter
+  - model_name: drain
+    oas_endpoint: /apps/routing.eda.nokia.com/v1/namespaces/{namespace}/drains
+    oas_schema: com.nokia.eda.routing.v1.Drain
+  - model_name: system_interface
+    oas_endpoint: /apps/routing.eda.nokia.com/v1/namespaces/{namespace}/systeminterfaces
+    oas_schema: com.nokia.eda.routing.v1.SystemInterface
+  - model_name: attachment_lookup
+    oas_endpoint: /workflows/v1/routing.eda.nokia.com/v1/namespaces/{namespace}/attachmentlookups
+    oas_schema: com.nokia.eda.routing.v1.AttachmentLookup
+  - model_name: route_lookup
+    oas_endpoint: /workflows/v1/routing.eda.nokia.com/v1/namespaces/{namespace}/routelookups
+    oas_schema: com.nokia.eda.routing.v1.RouteLookup
+  - model_name: route_trace
+    oas_endpoint: /workflows/v1/routing.eda.nokia.com/v1/namespaces/{namespace}/routetraces
+    oas_schema: com.nokia.eda.routing.v1.RouteTrace
+  - model_name: system_ping
+    oas_endpoint: /workflows/v1/routing.eda.nokia.com/v1/namespaces/{namespace}/systempings
+    oas_schema: com.nokia.eda.routing.v1.SystemPing
+
+qualified:
+  datasources:
+    - oas_schema: IntentTargets
+      get: /apps/routing.eda.nokia.com/v1/namespaces/{namespace}/defaultinterfaces/{name}/_targets
+    - oas_schema: ResourceHistory
+      get: /apps/routing.eda.nokia.com/v1/namespaces/{namespace}/defaultinterfaces/{name}/_revs
+    - oas_schema: UIResult
+      get: /apps/routing.eda.nokia.com/v1/_ui/{pathname}
+    - oas_schema: com.nokia.eda.routing.v1.DefaultInterface_DeletedResources
+      get: /apps/routing.eda.nokia.com/v1/namespaces/{namespace}/defaultinterfaces/_deleted
+    - oas_schema: com.nokia.eda.routing.v1.DefaultRouter_DeletedResources
+      get: /apps/routing.eda.nokia.com/v1/namespaces/{namespace}/defaultrouters/_deleted
+    - oas_schema: com.nokia.eda.routing.v1.Drain_DeletedResources
+      get: /apps/routing.eda.nokia.com/v1/namespaces/{namespace}/drains/_deleted
+    - oas_schema: com.nokia.eda.routing.v1.SystemInterface_DeletedResources
+      get: /apps/routing.eda.nokia.com/v1/namespaces/{namespace}/systeminterfaces/_deleted
+  resources:
