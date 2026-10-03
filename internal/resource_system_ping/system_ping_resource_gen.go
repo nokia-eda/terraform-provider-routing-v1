@@ -149,24 +149,28 @@ func SystemPingResourceSchema(ctx context.Context) schema.Schema {
 					"node_selectors": schema.ListAttribute{
 						ElementType:         types.StringType,
 						Optional:            true,
+						Computed:            true,
 						Description:         "List of node selectors to select nodes whose system interfaces will be pinged.\nThis matches labels on TopoNode resources.\nIf no nodes  and no node selectors and no systemInterfaces as well no systemInterface selectors are specified,\nthen all nodes in the given namespace will be selected.\nThis is a list of label expressions, e.g. [\"eda.nokia.com/role=leaf\"].",
 						MarkdownDescription: "List of node selectors to select nodes whose system interfaces will be pinged.\nThis matches labels on TopoNode resources.\nIf no nodes  and no node selectors and no systemInterfaces as well no systemInterface selectors are specified,\nthen all nodes in the given namespace will be selected.\nThis is a list of label expressions, e.g. [\"eda.nokia.com/role=leaf\"].",
 					},
 					"nodes": schema.ListAttribute{
 						ElementType:         types.StringType,
 						Optional:            true,
+						Computed:            true,
 						Description:         "List of nodes whose system interfaces will be pinged.\nThis matches names of TopoNode resources.",
 						MarkdownDescription: "List of nodes whose system interfaces will be pinged.\nThis matches names of TopoNode resources.",
 					},
 					"system_interface_selectors": schema.ListAttribute{
 						ElementType:         types.StringType,
 						Optional:            true,
+						Computed:            true,
 						Description:         "SystemInterface Selectors is a list of selectors to execute System pings for.\nThis is a list of label expressions, e.g. [\"eda.nokia.com/role=leaf\", \"eda.nokia.com/region=us-west\"].",
 						MarkdownDescription: "SystemInterface Selectors is a list of selectors to execute System pings for.\nThis is a list of label expressions, e.g. [\"eda.nokia.com/role=leaf\", \"eda.nokia.com/region=us-west\"].",
 					},
 					"system_interfaces": schema.ListAttribute{
 						ElementType:         types.StringType,
 						Optional:            true,
+						Computed:            true,
 						Description:         "SystemInterfaces is a list of named SystemInterface resources to execute System pings for.",
 						MarkdownDescription: "SystemInterfaces is a list of named SystemInterface resources to execute System pings for.",
 					},
@@ -277,15 +281,22 @@ func SystemPingResourceSchema(ctx context.Context) schema.Schema {
 					"result": schema.StringAttribute{
 						Optional:            true,
 						Computed:            true,
-						Description:         "Result is the overall result of the ping operation.\nIt can be one of the following values:\n- \"Success\": All pings were successful.\n- \"Failed\": No pings were successful.\n- \"PartialSuccess\": Some pings were successful, but not all.",
-						MarkdownDescription: "Result is the overall result of the ping operation.\nIt can be one of the following values:\n- \"Success\": All pings were successful.\n- \"Failed\": No pings were successful.\n- \"PartialSuccess\": Some pings were successful, but not all.",
+						Description:         "Result is the overall result of the ping operation.\nIt can be one of the following values:\n- \"Success\": All pings were successful.\n- \"Failed\": No pings were successful.\n- \"PartialSuccess\": Some pings were successful, but not all.\n- \"Degraded\": The result for this run is failure when compared with a previous Success or PartialSuccess run.",
+						MarkdownDescription: "Result is the overall result of the ping operation.\nIt can be one of the following values:\n- \"Success\": All pings were successful.\n- \"Failed\": No pings were successful.\n- \"PartialSuccess\": Some pings were successful, but not all.\n- \"Degraded\": The result for this run is failure when compared with a previous Success or PartialSuccess run.",
 						Validators: []validator.String{
 							stringvalidator.OneOf(
 								"Success",
 								"Failed",
 								"PartialSuccess",
+								"Degraded",
 							),
 						},
+					},
+					"summary": schema.StringAttribute{
+						Optional:            true,
+						Computed:            true,
+						Description:         "Summary is the result summary of the ping operation.",
+						MarkdownDescription: "Summary is the result summary of the ping operation.",
 					},
 				},
 				CustomType: StatusType{
@@ -2545,6 +2556,24 @@ func (t StatusType) ValueFromObject(ctx context.Context, in basetypes.ObjectValu
 			fmt.Sprintf(`result expected to be basetypes.StringValue, was: %T`, resultAttribute))
 	}
 
+	summaryAttribute, ok := attributes["summary"]
+
+	if !ok {
+		diags.AddError(
+			"Attribute Missing",
+			`summary is missing from object`)
+
+		return nil, diags
+	}
+
+	summaryVal, ok := summaryAttribute.(basetypes.StringValue)
+
+	if !ok {
+		diags.AddError(
+			"Attribute Wrong Type",
+			fmt.Sprintf(`summary expected to be basetypes.StringValue, was: %T`, summaryAttribute))
+	}
+
 	if diags.HasError() {
 		return nil, diags
 	}
@@ -2552,6 +2581,7 @@ func (t StatusType) ValueFromObject(ctx context.Context, in basetypes.ObjectValu
 	return StatusValue{
 		Details: detailsVal,
 		Result:  resultVal,
+		Summary: summaryVal,
 		state:   attr.ValueStateKnown,
 	}, diags
 }
@@ -2655,6 +2685,24 @@ func NewStatusValue(attributeTypes map[string]attr.Type, attributes map[string]a
 			fmt.Sprintf(`result expected to be basetypes.StringValue, was: %T`, resultAttribute))
 	}
 
+	summaryAttribute, ok := attributes["summary"]
+
+	if !ok {
+		diags.AddError(
+			"Attribute Missing",
+			`summary is missing from object`)
+
+		return NewStatusValueUnknown(), diags
+	}
+
+	summaryVal, ok := summaryAttribute.(basetypes.StringValue)
+
+	if !ok {
+		diags.AddError(
+			"Attribute Wrong Type",
+			fmt.Sprintf(`summary expected to be basetypes.StringValue, was: %T`, summaryAttribute))
+	}
+
 	if diags.HasError() {
 		return NewStatusValueUnknown(), diags
 	}
@@ -2662,6 +2710,7 @@ func NewStatusValue(attributeTypes map[string]attr.Type, attributes map[string]a
 	return StatusValue{
 		Details: detailsVal,
 		Result:  resultVal,
+		Summary: summaryVal,
 		state:   attr.ValueStateKnown,
 	}, diags
 }
@@ -2736,11 +2785,12 @@ var _ basetypes.ObjectValuable = StatusValue{}
 type StatusValue struct {
 	Details basetypes.ListValue   `tfsdk:"details"`
 	Result  basetypes.StringValue `tfsdk:"result"`
+	Summary basetypes.StringValue `tfsdk:"summary"`
 	state   attr.ValueState
 }
 
 func (v StatusValue) ToTerraformValue(ctx context.Context) (tftypes.Value, error) {
-	attrTypes := make(map[string]tftypes.Type, 2)
+	attrTypes := make(map[string]tftypes.Type, 3)
 
 	var val tftypes.Value
 	var err error
@@ -2749,12 +2799,13 @@ func (v StatusValue) ToTerraformValue(ctx context.Context) (tftypes.Value, error
 		ElemType: DetailsValue{}.Type(ctx),
 	}.TerraformType(ctx)
 	attrTypes["result"] = basetypes.StringType{}.TerraformType(ctx)
+	attrTypes["summary"] = basetypes.StringType{}.TerraformType(ctx)
 
 	objectType := tftypes.Object{AttributeTypes: attrTypes}
 
 	switch v.state {
 	case attr.ValueStateKnown:
-		vals := make(map[string]tftypes.Value, 2)
+		vals := make(map[string]tftypes.Value, 3)
 
 		val, err = v.Details.ToTerraformValue(ctx)
 
@@ -2771,6 +2822,14 @@ func (v StatusValue) ToTerraformValue(ctx context.Context) (tftypes.Value, error
 		}
 
 		vals["result"] = val
+
+		val, err = v.Summary.ToTerraformValue(ctx)
+
+		if err != nil {
+			return tftypes.NewValue(objectType, tftypes.UnknownValue), err
+		}
+
+		vals["summary"] = val
 
 		if err := tftypes.ValidateValue(objectType, vals); err != nil {
 			return tftypes.NewValue(objectType, tftypes.UnknownValue), err
@@ -2834,7 +2893,8 @@ func (v StatusValue) ToObjectValue(ctx context.Context) (basetypes.ObjectValue, 
 		"details": basetypes.ListType{
 			ElemType: DetailsValue{}.Type(ctx),
 		},
-		"result": basetypes.StringType{},
+		"result":  basetypes.StringType{},
+		"summary": basetypes.StringType{},
 	}
 
 	if v.IsNull() {
@@ -2850,6 +2910,7 @@ func (v StatusValue) ToObjectValue(ctx context.Context) (basetypes.ObjectValue, 
 		map[string]attr.Value{
 			"details": details,
 			"result":  v.Result,
+			"summary": v.Summary,
 		})
 
 	return objVal, diags
@@ -2878,6 +2939,10 @@ func (v StatusValue) Equal(o attr.Value) bool {
 		return false
 	}
 
+	if !v.Summary.Equal(other.Summary) {
+		return false
+	}
+
 	return true
 }
 
@@ -2894,7 +2959,8 @@ func (v StatusValue) AttributeTypes(ctx context.Context) map[string]attr.Type {
 		"details": basetypes.ListType{
 			ElemType: DetailsValue{}.Type(ctx),
 		},
-		"result": basetypes.StringType{},
+		"result":  basetypes.StringType{},
+		"summary": basetypes.StringType{},
 	}
 }
 

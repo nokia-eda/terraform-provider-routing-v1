@@ -23,7 +23,6 @@ description: |-
 ### Optional
 
 - `hash` (String) resource content will be returned as it was at the time of this git hash
-- `spec` (Attributes) DefaultInterface enables the configuration of default interfaces, including Interface references, DefaultRouter, VLAN IDs, IP MTU settings, and options for IPv4 and IPv6 addresses. It also supports unnumbered interfaces and BFD (Bidirectional Forwarding Detection) configuration. (see [below for nested schema](#nestedatt--spec))
 
 ### Read-Only
 
@@ -32,55 +31,8 @@ description: |-
 - `deviations` (Attributes) (see [below for nested schema](#nestedatt--deviations))
 - `kind` (String)
 - `metadata` (Attributes) (see [below for nested schema](#nestedatt--metadata))
+- `spec` (Attributes) DefaultInterface enables the configuration of default interfaces, including Interface references, DefaultRouter, VLAN IDs, IP MTU settings, and options for IPv4 and IPv6 addresses. It also supports unnumbered interfaces and BFD (Bidirectional Forwarding Detection) configuration. (see [below for nested schema](#nestedatt--spec))
 - `status` (Attributes) DefaultInterfaceStatus defines the observed state of DefaultInterface (see [below for nested schema](#nestedatt--status))
-
-<a id="nestedatt--spec"></a>
-### Nested Schema for `spec`
-
-Optional:
-
-- `bfd` (Attributes) Enable or disable BFD on this DefaultInterface. (see [below for nested schema](#nestedatt--spec--bfd))
-- `default_router` (String) Reference to a DefaultRouter.
-- `description` (String) The description of the DefaultInterface.
-- `interface` (String) Reference to an Interface to use for attachment.
-- `ip_mtu` (Number) Set the IP MTU for the DefaultInterface.
-- `ipv4_addresses` (Attributes List) List of IPv4 addresses in ip/mask form, e.g., 192.168.0.1/24. (see [below for nested schema](#nestedatt--spec--ipv4_addresses))
-- `ipv6_addresses` (Attributes List) List of IPv6 addresses in ip/mask form, e.g., fc00::1/120. (see [below for nested schema](#nestedatt--spec--ipv6_addresses))
-- `subinterface_index` (Number) Subinterface index to use with this DefaultInterface. Ignored for platforms that do not support subinterface index
-- `unnumbered` (String) Enables the use of unnumbered interfaces on the ISL. For IPv6, no IP address are configured on the sub-interface and only the link local address will be used. If any allocation pool is specified for IPv6 that will take precedence and IPs will be assigned to the interfaces.  When using eBGP for an underlay protocol, the DefaultInterfaces which are a part of the ISL will be added to the BGP dynamic neighbor list.
-- `vlan_id` (Number) VLAN to use with this DefaultInterface.
-
-<a id="nestedatt--spec--bfd"></a>
-### Nested Schema for `spec.bfd`
-
-Optional:
-
-- `desired_min_transmit_int_ms` (Number) The minimum interval in milliseconds between transmission of BFD control packets.
-- `detection_multiplier` (Number) The number of packets that must be missed to declare this session as down.
-- `enabled` (Boolean) Enables Biforward Detection.
-- `required_min_echo_receive_int_ms` (Number) The minimum interval between echo packets the local node can receive.
-- `required_min_receive_int_ms` (Number) The minimum interval in milliseconds between received BFD control packets that this system should support.
-- `ttl` (Number) Sets custom IP TTL or Hop Limit for multi-hop BFD sessions packets. Not applicable to single-hop BFD sessions.
-
-
-<a id="nestedatt--spec--ipv4_addresses"></a>
-### Nested Schema for `spec.ipv4_addresses`
-
-Optional:
-
-- `ip_prefix` (String) IP Address and prefix length in CIDR notation.
-- `primary` (Boolean) Indicates which address to use as primary.
-
-
-<a id="nestedatt--spec--ipv6_addresses"></a>
-### Nested Schema for `spec.ipv6_addresses`
-
-Optional:
-
-- `ip_prefix` (String) IP Address and prefix length in CIDR notation.
-- `primary` (Boolean) Indicates which address to use as primary.
-
-
 
 <a id="nestedatt--alarms"></a>
 ### Nested Schema for `alarms`
@@ -110,6 +62,54 @@ Read-Only:
 - `labels` (Map of String)
 - `name` (String)
 - `namespace` (String)
+
+
+<a id="nestedatt--spec"></a>
+### Nested Schema for `spec`
+
+Read-Only:
+
+- `bfd` (Attributes) Enable or disable BFD on this DefaultInterface. (see [below for nested schema](#nestedatt--spec--bfd))
+- `default_router` (String) Reference to a DefaultRouter.
+- `description` (String) The description of the DefaultInterface.
+- `interface` (String) Reference to an Interface to use for attachment.
+- `ip_mtu` (Number) Set the IP MTU for the DefaultInterface.
+- `ipv4_addresses` (Attributes List) List of IPv4 addresses in ip/mask form, e.g., 192.168.0.1/24. (see [below for nested schema](#nestedatt--spec--ipv4_addresses))
+- `ipv6_addresses` (Attributes List) List of IPv6 addresses in ip/mask form, e.g., fc00::1/120. (see [below for nested schema](#nestedatt--spec--ipv6_addresses))
+- `subinterface_index` (Number) Subinterface index to use with this DefaultInterface. Ignored for platforms that do not support subinterface index
+- `unnumbered` (String) Enables the use of unnumbered interfaces on the ISL. For IPv6, no IP address are configured on the sub-interface and only the link local address will be used. If any allocation pool is specified for IPv6 that will take precedence and IPs will be assigned to the interfaces.  When using eBGP for an underlay protocol, the DefaultInterfaces which are a part of the ISL will be added to the BGP dynamic neighbor list.
+- `vlan_id` (Number) VLAN to use with this DefaultInterface.
+
+<a id="nestedatt--spec--bfd"></a>
+### Nested Schema for `spec.bfd`
+
+Read-Only:
+
+- `desired_min_transmit_int_ms` (Number) The minimum interval in milliseconds between transmission of BFD control packets.
+- `detection_multiplier` (Number) The number of packets that must be missed to declare this session as down.
+- `enabled` (Boolean) Enables Biforward Detection.
+- `required_min_echo_receive_int_ms` (Number) The minimum interval between echo packets the local node can receive.
+- `required_min_receive_int_ms` (Number) The minimum interval in milliseconds between received BFD control packets that this system should support.
+- `ttl` (Number) Sets custom IP TTL or Hop Limit for multi-hop BFD sessions packets. Not applicable to single-hop BFD sessions.
+
+
+<a id="nestedatt--spec--ipv4_addresses"></a>
+### Nested Schema for `spec.ipv4_addresses`
+
+Read-Only:
+
+- `ip_prefix` (String) IP Address and prefix length in CIDR notation.
+- `primary` (Boolean) Indicates which address to use as primary.
+
+
+<a id="nestedatt--spec--ipv6_addresses"></a>
+### Nested Schema for `spec.ipv6_addresses`
+
+Read-Only:
+
+- `ip_prefix` (String) IP Address and prefix length in CIDR notation.
+- `primary` (Boolean) Indicates which address to use as primary.
+
 
 
 <a id="nestedatt--status"></a>

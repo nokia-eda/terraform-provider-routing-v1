@@ -96,17 +96,17 @@ func RouteTraceDataSourceSchema(ctx context.Context) schema.Schema {
 			"spec": schema.SingleNestedAttribute{
 				Attributes: map[string]schema.Attribute{
 					"address": schema.StringAttribute{
-						Optional:            true,
+						Computed:            true,
 						Description:         "This is a standard IPv4 or IPv6 address, excluding mask or prefix length, e.g. 12.0.0.1.",
 						MarkdownDescription: "This is a standard IPv4 or IPv6 address, excluding mask or prefix length, e.g. 12.0.0.1.",
 					},
 					"network_instance": schema.StringAttribute{
-						Optional:            true,
+						Computed:            true,
 						Description:         "Network Instance is the locally named network instance to use for the lookup.\nCan be omitted if the default network instance is to be used.",
 						MarkdownDescription: "Network Instance is the locally named network instance to use for the lookup.\nCan be omitted if the default network instance is to be used.",
 					},
 					"node": schema.StringAttribute{
-						Optional:            true,
+						Computed:            true,
 						Description:         "Node is the name of the node to execute lookups on.",
 						MarkdownDescription: "Node is the name of the node to execute lookups on.",
 					},
@@ -116,7 +116,7 @@ func RouteTraceDataSourceSchema(ctx context.Context) schema.Schema {
 						AttrTypes: SpecValue{}.AttributeTypes(ctx),
 					},
 				},
-				Optional:            true,
+				Computed:            true,
 				Description:         "RouteTraceSpec defines the desired state of RouteTrace",
 				MarkdownDescription: "RouteTraceSpec defines the desired state of RouteTrace",
 			},

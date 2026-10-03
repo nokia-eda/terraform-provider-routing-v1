@@ -3,6 +3,7 @@ Path,Method,Schema,Model Name,Supported,Datasource,Resource
 /apps/routing.eda.nokia.com/v1,GET,ResourceList,resource_list,true,true,false
 /apps/routing.eda.nokia.com/v1/_ui/{pathname},GET,UIResult,,false,false,false
 /apps/routing.eda.nokia.com/v1/defaultinterfaces,GET,com.nokia.eda.routing.v1.DefaultInterfaceList,,false,false,false
+/apps/routing.eda.nokia.com/v1/defaultloopbackinterfaces,GET,com.nokia.eda.routing.v1.DefaultLoopbackInterfaceList,,false,false,false
 /apps/routing.eda.nokia.com/v1/defaultrouters,GET,com.nokia.eda.routing.v1.DefaultRouterList,,false,false,false
 /apps/routing.eda.nokia.com/v1/drains,GET,com.nokia.eda.routing.v1.DrainList,,false,false,false
 /apps/routing.eda.nokia.com/v1/namespaces/{namespace}/defaultinterfaces,DELETE,com.nokia.eda.routing.v1.DefaultInterfaceList,,false,false,false
@@ -16,6 +17,17 @@ Path,Method,Schema,Model Name,Supported,Datasource,Resource
 /apps/routing.eda.nokia.com/v1/namespaces/{namespace}/defaultinterfaces/{name}/_revs,GET,ResourceHistory,,false,false,false
 /apps/routing.eda.nokia.com/v1/namespaces/{namespace}/defaultinterfaces/{name}/_targets,GET,IntentTargets,,false,false,false
 /apps/routing.eda.nokia.com/v1/namespaces/{namespace}/defaultinterfaces/{name}/_topology,POST,K8STopologyRequest,,false,false,false
+/apps/routing.eda.nokia.com/v1/namespaces/{namespace}/defaultloopbackinterfaces,DELETE,com.nokia.eda.routing.v1.DefaultLoopbackInterfaceList,,false,false,false
+/apps/routing.eda.nokia.com/v1/namespaces/{namespace}/defaultloopbackinterfaces,GET,com.nokia.eda.routing.v1.DefaultLoopbackInterfaceList,default_loopback_interface_list,true,true,false
+/apps/routing.eda.nokia.com/v1/namespaces/{namespace}/defaultloopbackinterfaces,POST,com.nokia.eda.routing.v1.DefaultLoopbackInterface,default_loopback_interface,true,false,true
+/apps/routing.eda.nokia.com/v1/namespaces/{namespace}/defaultloopbackinterfaces/_deleted,GET,com.nokia.eda.routing.v1.DefaultLoopbackInterface_DeletedResources,,false,false,false
+/apps/routing.eda.nokia.com/v1/namespaces/{namespace}/defaultloopbackinterfaces/{name},DELETE,Status,default_loopback_interface,true,false,true
+/apps/routing.eda.nokia.com/v1/namespaces/{namespace}/defaultloopbackinterfaces/{name},GET,com.nokia.eda.routing.v1.DefaultLoopbackInterface,default_loopback_interface,true,true,true
+/apps/routing.eda.nokia.com/v1/namespaces/{namespace}/defaultloopbackinterfaces/{name},PATCH,com.nokia.eda.routing.v1.DefaultLoopbackInterface,,false,false,false
+/apps/routing.eda.nokia.com/v1/namespaces/{namespace}/defaultloopbackinterfaces/{name},PUT,com.nokia.eda.routing.v1.DefaultLoopbackInterface,default_loopback_interface,true,false,true
+/apps/routing.eda.nokia.com/v1/namespaces/{namespace}/defaultloopbackinterfaces/{name}/_revs,GET,ResourceHistory,,false,false,false
+/apps/routing.eda.nokia.com/v1/namespaces/{namespace}/defaultloopbackinterfaces/{name}/_targets,GET,IntentTargets,,false,false,false
+/apps/routing.eda.nokia.com/v1/namespaces/{namespace}/defaultloopbackinterfaces/{name}/_topology,POST,K8STopologyRequest,,false,false,false
 /apps/routing.eda.nokia.com/v1/namespaces/{namespace}/defaultrouters,DELETE,com.nokia.eda.routing.v1.DefaultRouterList,,false,false,false
 /apps/routing.eda.nokia.com/v1/namespaces/{namespace}/defaultrouters,GET,com.nokia.eda.routing.v1.DefaultRouterList,default_router_list,true,true,false
 /apps/routing.eda.nokia.com/v1/namespaces/{namespace}/defaultrouters,POST,com.nokia.eda.routing.v1.DefaultRouter,default_router,true,false,true

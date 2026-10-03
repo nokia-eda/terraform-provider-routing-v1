@@ -20,10 +20,6 @@ description: |-
 - `name` (String) name of the SystemPing
 - `namespace` (String) the namespace scope in which to operate
 
-### Optional
-
-- `spec` (Attributes) SystemPing allows performing ping between systems to their system interfaces. (see [below for nested schema](#nestedatt--spec))
-
 ### Read-Only
 
 - `alarms` (Attributes) (see [below for nested schema](#nestedatt--alarms))
@@ -31,31 +27,8 @@ description: |-
 - `deviations` (Attributes) (see [below for nested schema](#nestedatt--deviations))
 - `kind` (String)
 - `metadata` (Attributes) (see [below for nested schema](#nestedatt--metadata))
+- `spec` (Attributes) SystemPing allows performing ping between systems to their system interfaces. (see [below for nested schema](#nestedatt--spec))
 - `status` (Attributes) The result of the System ping (see [below for nested schema](#nestedatt--status))
-
-<a id="nestedatt--spec"></a>
-### Nested Schema for `spec`
-
-Optional:
-
-- `address_family` (String) AddressFamily is the address family to use for the ping.
-It can be one of the following values:
-- "Ipv4": Use Ipv4 addresses for the ping.
-- "Ipv6": Use Ipv6 addresses for the ping.
-- "DualStack": Use both Ipv4 and Ipv6 addresses for the ping.
-- `count` (Number) Count is the number of pings to send.
-- `node_selectors` (List of String) List of node selectors to select nodes whose system interfaces will be pinged.
-This matches labels on TopoNode resources.
-If no nodes  and no node selectors and no systemInterfaces as well no systemInterface selectors are specified,
-then all nodes in the given namespace will be selected.
-This is a list of label expressions, e.g. ["eda.nokia.com/role=leaf"].
-- `nodes` (List of String) List of nodes whose system interfaces will be pinged.
-This matches names of TopoNode resources.
-- `system_interface_selectors` (List of String) SystemInterface Selectors is a list of selectors to execute System pings for.
-This is a list of label expressions, e.g. ["eda.nokia.com/role=leaf", "eda.nokia.com/region=us-west"].
-- `system_interfaces` (List of String) SystemInterfaces is a list of named SystemInterface resources to execute System pings for.
-- `timeout_seconds` (Number) TimeoutSeconds is the timeout for the ping in seconds.
-
 
 <a id="nestedatt--alarms"></a>
 ### Nested Schema for `alarms`
@@ -87,6 +60,30 @@ Read-Only:
 - `namespace` (String)
 
 
+<a id="nestedatt--spec"></a>
+### Nested Schema for `spec`
+
+Read-Only:
+
+- `address_family` (String) AddressFamily is the address family to use for the ping.
+It can be one of the following values:
+- "Ipv4": Use Ipv4 addresses for the ping.
+- "Ipv6": Use Ipv6 addresses for the ping.
+- "DualStack": Use both Ipv4 and Ipv6 addresses for the ping.
+- `count` (Number) Count is the number of pings to send.
+- `node_selectors` (List of String) List of node selectors to select nodes whose system interfaces will be pinged.
+This matches labels on TopoNode resources.
+If no nodes  and no node selectors and no systemInterfaces as well no systemInterface selectors are specified,
+then all nodes in the given namespace will be selected.
+This is a list of label expressions, e.g. ["eda.nokia.com/role=leaf"].
+- `nodes` (List of String) List of nodes whose system interfaces will be pinged.
+This matches names of TopoNode resources.
+- `system_interface_selectors` (List of String) SystemInterface Selectors is a list of selectors to execute System pings for.
+This is a list of label expressions, e.g. ["eda.nokia.com/role=leaf", "eda.nokia.com/region=us-west"].
+- `system_interfaces` (List of String) SystemInterfaces is a list of named SystemInterface resources to execute System pings for.
+- `timeout_seconds` (Number) TimeoutSeconds is the timeout for the ping in seconds.
+
+
 <a id="nestedatt--status"></a>
 ### Nested Schema for `status`
 
@@ -99,6 +96,8 @@ It can be one of the following values:
 - "Success": All pings were successful.
 - "Failed": No pings were successful.
 - "PartialSuccess": Some pings were successful, but not all.
+- "Degraded": The result for this run is failure when compared with a previous Success or PartialSuccess run.
+- `summary` (String) Summary is the result summary of the ping operation.
 
 <a id="nestedatt--status--details"></a>
 ### Nested Schema for `status.details`

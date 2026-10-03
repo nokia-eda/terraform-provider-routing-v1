@@ -35,12 +35,6 @@ description: |-
 <a id="nestedatt--items"></a>
 ### Nested Schema for `items`
 
-Optional:
-
-- `spec` (Attributes) This workflow is used to look up routes on a set of nodes.
-It takes an address, and an optional list of nodes (or node selectors - a list of label expressions) to perform the lookup on,
-and returns the matching route, and the set of egress interfaces that would be used to reach it. (see [below for nested schema](#nestedatt--items--spec))
-
 Read-Only:
 
 - `alarms` (Attributes) (see [below for nested schema](#nestedatt--items--alarms))
@@ -48,22 +42,10 @@ Read-Only:
 - `deviations` (Attributes) (see [below for nested schema](#nestedatt--items--deviations))
 - `kind` (String)
 - `metadata` (Attributes) (see [below for nested schema](#nestedatt--items--metadata))
+- `spec` (Attributes) This workflow is used to look up routes on a set of nodes.
+It takes an address, and an optional list of nodes (or node selectors - a list of label expressions) to perform the lookup on,
+and returns the matching route, and the set of egress interfaces that would be used to reach it. (see [below for nested schema](#nestedatt--items--spec))
 - `status` (Attributes) RouteLookupStatus defines the observed state of RouteLookup (see [below for nested schema](#nestedatt--items--status))
-
-<a id="nestedatt--items--spec"></a>
-### Nested Schema for `items.spec`
-
-Optional:
-
-- `address` (String) Address to perform a lookup for.
-This is a standard IPv4 or IPv6 address, excluding mask or prefix length, e.g. 12.0.0.1.
-- `network_instance` (String) Network Instance is the locally named network instance to use for the lookup.
-Can be omitted if the default network instance is to be used.
-- `node_selectors` (List of String) Node Selectors is a list of node label selectors to execute lookups on.
-This is a list of label expressions, e.g. ["eda.nokia.com/role=leaf", "eda.nokia.com/region=us-west"].
-- `nodes` (List of String) Nodes is a list of node names to execute lookups on.
-- `resolve` (Boolean) Resolve indicates whether indirect next hops should be resolved.
-
 
 <a id="nestedatt--items--alarms"></a>
 ### Nested Schema for `items.alarms`
@@ -93,6 +75,21 @@ Read-Only:
 - `labels` (Map of String)
 - `name` (String)
 - `namespace` (String)
+
+
+<a id="nestedatt--items--spec"></a>
+### Nested Schema for `items.spec`
+
+Read-Only:
+
+- `address` (String) Address to perform a lookup for.
+This is a standard IPv4 or IPv6 address, excluding mask or prefix length, e.g. 12.0.0.1.
+- `network_instance` (String) Network Instance is the locally named network instance to use for the lookup.
+Can be omitted if the default network instance is to be used.
+- `node_selectors` (List of String) Node Selectors is a list of node label selectors to execute lookups on.
+This is a list of label expressions, e.g. ["eda.nokia.com/role=leaf", "eda.nokia.com/region=us-west"].
+- `nodes` (List of String) Nodes is a list of node names to execute lookups on.
+- `resolve` (Boolean) Resolve indicates whether indirect next hops should be resolved.
 
 
 <a id="nestedatt--items--status"></a>

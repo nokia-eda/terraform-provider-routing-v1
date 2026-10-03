@@ -23,7 +23,6 @@ description: |-
 ### Optional
 
 - `hash` (String) resource content will be returned as it was at the time of this git hash
-- `spec` (Attributes) Drain allows for the controlled disabling or draining of specific DefaultRouters, either by selecting them through labels or directly referencing them, ensuring traffic is safely rerouted or dropped before the routers are decommissioned. (see [below for nested schema](#nestedatt--spec))
 
 ### Read-Only
 
@@ -32,17 +31,8 @@ description: |-
 - `deviations` (Attributes) (see [below for nested schema](#nestedatt--deviations))
 - `kind` (String)
 - `metadata` (Attributes) (see [below for nested schema](#nestedatt--metadata))
+- `spec` (Attributes) Drain allows for the controlled disabling or draining of specific DefaultRouters, either by selecting them through labels or directly referencing them, ensuring traffic is safely rerouted or dropped before the routers are decommissioned. (see [below for nested schema](#nestedatt--spec))
 - `status` (Attributes) DrainStatus defines the observed state of Drain. (see [below for nested schema](#nestedatt--status))
-
-<a id="nestedatt--spec"></a>
-### Nested Schema for `spec`
-
-Optional:
-
-- `default_router_selectors` (List of String) Selector to use when selecting DefaultRouters to drain.
-- `default_routers` (List of String) Reference to DefaultRouters to drain.
-- `enabled` (Boolean) Enable this Drain.
-
 
 <a id="nestedatt--alarms"></a>
 ### Nested Schema for `alarms`
@@ -72,6 +62,16 @@ Read-Only:
 - `labels` (Map of String)
 - `name` (String)
 - `namespace` (String)
+
+
+<a id="nestedatt--spec"></a>
+### Nested Schema for `spec`
+
+Read-Only:
+
+- `default_router_selectors` (List of String) Selector to use when selecting DefaultRouters to drain.
+- `default_routers` (List of String) Reference to DefaultRouters to drain.
+- `enabled` (Boolean) Enable this Drain.
 
 
 <a id="nestedatt--status"></a>

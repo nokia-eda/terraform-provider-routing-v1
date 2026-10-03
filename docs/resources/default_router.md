@@ -59,6 +59,7 @@ Optional:
 - `ecmp` (Number) Set the maximum number of ECMP paths for the DefaultRouter. This is supported only by some platforms, and will be ignored for others.
 - `export_policies` (List of String) Reference to a Policy resource to use when evaluating route exports from the DefaultRouter.
 - `import_policies` (List of String) Reference to a Policy resource to use when evaluating route imports into the DefaultRouter.
+- `load_balancing` (Attributes) Load Balancing configuration. (see [below for nested schema](#nestedatt--spec--load_balancing))
 - `route_leaking` (Attributes) Route leaking controlled by routing policies in and out of the DefaultRouter. (see [below for nested schema](#nestedatt--spec--route_leaking))
 
 <a id="nestedatt--spec--bgp"></a>
@@ -89,6 +90,8 @@ Optional:
 
 - `advertise_ipv6_next_hops` (Boolean) Enables advertisement of IPv4 Unicast routes with IPv6 next-hops to peers.
 - `enabled` (Boolean) Enables the IPv4 unicast AFISAFI.
+- `export_policies` (List of String) Reference to a Policy resource to use when evaluating route exports from the DefaultRouter for this address family.
+- `import_policies` (List of String) Reference to a Policy resource to use when evaluating route imports into the DefaultRouter for this address family.
 - `multipath` (Attributes) Enable multipath. (see [below for nested schema](#nestedatt--spec--bgp--ipv4_unicast--multipath))
 - `rapid_update` (Boolean) Enables rapid update.
 - `receive_ipv6_next_hops` (Boolean) Enables the advertisement of the RFC 5549 capability to receive IPv4 routes with IPv6 next-hops.
@@ -112,6 +115,8 @@ Optional:
 Optional:
 
 - `enabled` (Boolean) Enables the IPv6 unicast AFISAFI
+- `export_policies` (List of String) Reference to a Policy resource to use when evaluating route exports from the DefaultRouter for this address family.
+- `import_policies` (List of String) Reference to a Policy resource to use when evaluating route imports into the DefaultRouter for this address family.
 - `multipath` (Attributes) Enable multipath (see [below for nested schema](#nestedatt--spec--bgp--ipv6_unicast--multipath))
 - `rapid_update` (Boolean) Enables rapid update.
 
@@ -135,6 +140,8 @@ Optional:
 
 - `advertise_ipv6_next_hops` (Boolean) Enables advertisement of EVPN routes with IPv6 next-hops to peers.
 - `enabled` (Boolean) Enables the L2VPN EVPN AFISAFI.
+- `export_policies` (List of String) Reference to a Policy resource to use when evaluating route exports from the DefaultRouter for this address family.
+- `import_policies` (List of String) Reference to a Policy resource to use when evaluating route imports into the DefaultRouter for this address family.
 - `inter_asvpn` (Boolean) Enable inter-AS VPN for EVPN.
 - `multipath` (Attributes) Enable multipath (see [below for nested schema](#nestedatt--spec--bgp--l2_vpn_evpn--multipath))
 - `rapid_update` (Boolean) Enables rapid update.
@@ -163,6 +170,8 @@ Required:
 Optional:
 
 - `advertise_ipv6_next_hops` (Boolean) Enables advertisement of VPN IPv4 routes with IPv6 next-hops to peers.
+- `export_policies` (List of String) Reference to a Policy resource to use when evaluating route exports from the DefaultRouter for this address family.
+- `import_policies` (List of String) Reference to a Policy resource to use when evaluating route imports into the DefaultRouter for this address family.
 - `inter_asvpn` (Boolean) Enables inter-AS VPN.
 - `rapid_update` (Boolean) Enables rapid update.
 - `receive_ipv6_next_hops` (Boolean) Enables advertisement of the Extended Next Hop Encoding Capability (RFC 8950) to peers.
@@ -178,9 +187,27 @@ Required:
 
 Optional:
 
+- `export_policies` (List of String) Reference to a Policy resource to use when evaluating route exports from the DefaultRouter for this address family.
+- `import_policies` (List of String) Reference to a Policy resource to use when evaluating route imports into the DefaultRouter for this address family.
 - `inter_asvpn` (Boolean) Enables inter-AS VPN.
 - `rapid_update` (Boolean) Enables rapid update.
 - `retain_all_routes` (Boolean) Retain all routes in RIB-In (even those that are not imported to services).
+
+
+
+<a id="nestedatt--spec--load_balancing"></a>
+### Nested Schema for `spec.load_balancing`
+
+Optional:
+
+- `dynamic` (Attributes) Dynamic load balancing configuration. (see [below for nested schema](#nestedatt--spec--load_balancing--dynamic))
+
+<a id="nestedatt--spec--load_balancing--dynamic"></a>
+### Nested Schema for `spec.load_balancing.dynamic`
+
+Optional:
+
+- `prefixes` (List of String) List of IPv4 and/or IPv6 prefixes. Active routes in the FIB that are covered by this list are programmed with dynamic load balancing if conditions are met.
 
 
 

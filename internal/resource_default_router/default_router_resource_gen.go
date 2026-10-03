@@ -6,6 +6,7 @@ import (
 	"context"
 	"fmt"
 	"github.com/hashicorp/terraform-plugin-framework-validators/int64validator"
+	"github.com/hashicorp/terraform-plugin-framework-validators/listvalidator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
 	"github.com/hashicorp/terraform-plugin-framework/attr"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
@@ -131,6 +132,7 @@ func DefaultRouterResourceSchema(ctx context.Context) schema.Schema {
 						Attributes: map[string]schema.Attribute{
 							"autonomous_system": schema.Int64Attribute{
 								Optional:            true,
+								Computed:            true,
 								Description:         "Autonomous System number for BGP.",
 								MarkdownDescription: "Autonomous System number for BGP.",
 								Validators: []validator.Int64{
@@ -168,13 +170,35 @@ func DefaultRouterResourceSchema(ctx context.Context) schema.Schema {
 								Attributes: map[string]schema.Attribute{
 									"advertise_ipv6_next_hops": schema.BoolAttribute{
 										Optional:            true,
+										Computed:            true,
 										Description:         "Enables advertisement of IPv4 Unicast routes with IPv6 next-hops to peers.",
 										MarkdownDescription: "Enables advertisement of IPv4 Unicast routes with IPv6 next-hops to peers.",
 									},
 									"enabled": schema.BoolAttribute{
 										Optional:            true,
+										Computed:            true,
 										Description:         "Enables the IPv4 unicast AFISAFI.",
 										MarkdownDescription: "Enables the IPv4 unicast AFISAFI.",
+									},
+									"export_policies": schema.ListAttribute{
+										ElementType:         types.StringType,
+										Optional:            true,
+										Computed:            true,
+										Description:         "Reference to a Policy resource to use when evaluating route exports from the DefaultRouter for this address family.",
+										MarkdownDescription: "Reference to a Policy resource to use when evaluating route exports from the DefaultRouter for this address family.",
+										Validators: []validator.List{
+											listvalidator.SizeBetween(1, 5),
+										},
+									},
+									"import_policies": schema.ListAttribute{
+										ElementType:         types.StringType,
+										Optional:            true,
+										Computed:            true,
+										Description:         "Reference to a Policy resource to use when evaluating route imports into the DefaultRouter for this address family.",
+										MarkdownDescription: "Reference to a Policy resource to use when evaluating route imports into the DefaultRouter for this address family.",
+										Validators: []validator.List{
+											listvalidator.SizeBetween(1, 5),
+										},
 									},
 									"multipath": schema.SingleNestedAttribute{
 										Attributes: map[string]schema.Attribute{
@@ -200,16 +224,19 @@ func DefaultRouterResourceSchema(ctx context.Context) schema.Schema {
 											},
 										},
 										Optional:            true,
+										Computed:            true,
 										Description:         "Enable multipath.",
 										MarkdownDescription: "Enable multipath.",
 									},
 									"rapid_update": schema.BoolAttribute{
 										Optional:            true,
+										Computed:            true,
 										Description:         "Enables rapid update.",
 										MarkdownDescription: "Enables rapid update.",
 									},
 									"receive_ipv6_next_hops": schema.BoolAttribute{
 										Optional:            true,
+										Computed:            true,
 										Description:         "Enables the advertisement of the RFC 5549 capability to receive IPv4 routes with IPv6 next-hops.",
 										MarkdownDescription: "Enables the advertisement of the RFC 5549 capability to receive IPv4 routes with IPv6 next-hops.",
 									},
@@ -220,6 +247,7 @@ func DefaultRouterResourceSchema(ctx context.Context) schema.Schema {
 									},
 								},
 								Optional:            true,
+								Computed:            true,
 								Description:         "Parameters relating to the IPv4 unicast AFI/SAFI.",
 								MarkdownDescription: "Parameters relating to the IPv4 unicast AFI/SAFI.",
 							},
@@ -227,8 +255,29 @@ func DefaultRouterResourceSchema(ctx context.Context) schema.Schema {
 								Attributes: map[string]schema.Attribute{
 									"enabled": schema.BoolAttribute{
 										Optional:            true,
+										Computed:            true,
 										Description:         "Enables the IPv6 unicast AFISAFI",
 										MarkdownDescription: "Enables the IPv6 unicast AFISAFI",
+									},
+									"export_policies": schema.ListAttribute{
+										ElementType:         types.StringType,
+										Optional:            true,
+										Computed:            true,
+										Description:         "Reference to a Policy resource to use when evaluating route exports from the DefaultRouter for this address family.",
+										MarkdownDescription: "Reference to a Policy resource to use when evaluating route exports from the DefaultRouter for this address family.",
+										Validators: []validator.List{
+											listvalidator.SizeBetween(1, 5),
+										},
+									},
+									"import_policies": schema.ListAttribute{
+										ElementType:         types.StringType,
+										Optional:            true,
+										Computed:            true,
+										Description:         "Reference to a Policy resource to use when evaluating route imports into the DefaultRouter for this address family.",
+										MarkdownDescription: "Reference to a Policy resource to use when evaluating route imports into the DefaultRouter for this address family.",
+										Validators: []validator.List{
+											listvalidator.SizeBetween(1, 5),
+										},
 									},
 									"multipath": schema.SingleNestedAttribute{
 										Attributes: map[string]schema.Attribute{
@@ -254,11 +303,13 @@ func DefaultRouterResourceSchema(ctx context.Context) schema.Schema {
 											},
 										},
 										Optional:            true,
+										Computed:            true,
 										Description:         "Enable multipath",
 										MarkdownDescription: "Enable multipath",
 									},
 									"rapid_update": schema.BoolAttribute{
 										Optional:            true,
+										Computed:            true,
 										Description:         "Enables rapid update.",
 										MarkdownDescription: "Enables rapid update.",
 									},
@@ -269,11 +320,13 @@ func DefaultRouterResourceSchema(ctx context.Context) schema.Schema {
 									},
 								},
 								Optional:            true,
+								Computed:            true,
 								Description:         "Parameters relating to the IPv6 unicast AFI/SAFI.",
 								MarkdownDescription: "Parameters relating to the IPv6 unicast AFI/SAFI.",
 							},
 							"keychain": schema.StringAttribute{
 								Optional:            true,
+								Computed:            true,
 								Description:         "Keychain to be used for authentication",
 								MarkdownDescription: "Keychain to be used for authentication",
 							},
@@ -281,13 +334,35 @@ func DefaultRouterResourceSchema(ctx context.Context) schema.Schema {
 								Attributes: map[string]schema.Attribute{
 									"advertise_ipv6_next_hops": schema.BoolAttribute{
 										Optional:            true,
+										Computed:            true,
 										Description:         "Enables advertisement of EVPN routes with IPv6 next-hops to peers.",
 										MarkdownDescription: "Enables advertisement of EVPN routes with IPv6 next-hops to peers.",
 									},
 									"enabled": schema.BoolAttribute{
 										Optional:            true,
+										Computed:            true,
 										Description:         "Enables the L2VPN EVPN AFISAFI.",
 										MarkdownDescription: "Enables the L2VPN EVPN AFISAFI.",
+									},
+									"export_policies": schema.ListAttribute{
+										ElementType:         types.StringType,
+										Optional:            true,
+										Computed:            true,
+										Description:         "Reference to a Policy resource to use when evaluating route exports from the DefaultRouter for this address family.",
+										MarkdownDescription: "Reference to a Policy resource to use when evaluating route exports from the DefaultRouter for this address family.",
+										Validators: []validator.List{
+											listvalidator.SizeBetween(1, 5),
+										},
+									},
+									"import_policies": schema.ListAttribute{
+										ElementType:         types.StringType,
+										Optional:            true,
+										Computed:            true,
+										Description:         "Reference to a Policy resource to use when evaluating route imports into the DefaultRouter for this address family.",
+										MarkdownDescription: "Reference to a Policy resource to use when evaluating route imports into the DefaultRouter for this address family.",
+										Validators: []validator.List{
+											listvalidator.SizeBetween(1, 5),
+										},
 									},
 									"inter_asvpn": schema.BoolAttribute{
 										Optional:            true,
@@ -320,11 +395,13 @@ func DefaultRouterResourceSchema(ctx context.Context) schema.Schema {
 											},
 										},
 										Optional:            true,
+										Computed:            true,
 										Description:         "Enable multipath",
 										MarkdownDescription: "Enable multipath",
 									},
 									"rapid_update": schema.BoolAttribute{
 										Optional:            true,
+										Computed:            true,
 										Description:         "Enables rapid update.",
 										MarkdownDescription: "Enables rapid update.",
 									},
@@ -342,6 +419,7 @@ func DefaultRouterResourceSchema(ctx context.Context) schema.Schema {
 									},
 								},
 								Optional:            true,
+								Computed:            true,
 								Description:         "Parameters relating to the EVPN AFI/SAFI.",
 								MarkdownDescription: "Parameters relating to the EVPN AFI/SAFI.",
 							},
@@ -364,11 +442,13 @@ func DefaultRouterResourceSchema(ctx context.Context) schema.Schema {
 							},
 							"send_community_large": schema.BoolAttribute{
 								Optional:            true,
+								Computed:            true,
 								Description:         "When false, all large (12 byte) BGP communities from all outbound routes advertised to the peer are stripped.",
 								MarkdownDescription: "When false, all large (12 byte) BGP communities from all outbound routes advertised to the peer are stripped.",
 							},
 							"send_community_standard": schema.BoolAttribute{
 								Optional:            true,
+								Computed:            true,
 								Description:         "When false, all standard (4 byte) communities from all outbound routes advertised to the peer are stripped.",
 								MarkdownDescription: "When false, all standard (4 byte) communities from all outbound routes advertised to the peer are stripped.",
 							},
@@ -376,6 +456,7 @@ func DefaultRouterResourceSchema(ctx context.Context) schema.Schema {
 								Attributes: map[string]schema.Attribute{
 									"advertise_ipv6_next_hops": schema.BoolAttribute{
 										Optional:            true,
+										Computed:            true,
 										Description:         "Enables advertisement of VPN IPv4 routes with IPv6 next-hops to peers.",
 										MarkdownDescription: "Enables advertisement of VPN IPv4 routes with IPv6 next-hops to peers.",
 									},
@@ -383,6 +464,26 @@ func DefaultRouterResourceSchema(ctx context.Context) schema.Schema {
 										Required:            true,
 										Description:         "Enables the VPN IPv4 Unicast AFI/SAFI.",
 										MarkdownDescription: "Enables the VPN IPv4 Unicast AFI/SAFI.",
+									},
+									"export_policies": schema.ListAttribute{
+										ElementType:         types.StringType,
+										Optional:            true,
+										Computed:            true,
+										Description:         "Reference to a Policy resource to use when evaluating route exports from the DefaultRouter for this address family.",
+										MarkdownDescription: "Reference to a Policy resource to use when evaluating route exports from the DefaultRouter for this address family.",
+										Validators: []validator.List{
+											listvalidator.SizeBetween(1, 5),
+										},
+									},
+									"import_policies": schema.ListAttribute{
+										ElementType:         types.StringType,
+										Optional:            true,
+										Computed:            true,
+										Description:         "Reference to a Policy resource to use when evaluating route imports into the DefaultRouter for this address family.",
+										MarkdownDescription: "Reference to a Policy resource to use when evaluating route imports into the DefaultRouter for this address family.",
+										Validators: []validator.List{
+											listvalidator.SizeBetween(1, 5),
+										},
 									},
 									"inter_asvpn": schema.BoolAttribute{
 										Optional:            true,
@@ -393,11 +494,13 @@ func DefaultRouterResourceSchema(ctx context.Context) schema.Schema {
 									},
 									"rapid_update": schema.BoolAttribute{
 										Optional:            true,
+										Computed:            true,
 										Description:         "Enables rapid update.",
 										MarkdownDescription: "Enables rapid update.",
 									},
 									"receive_ipv6_next_hops": schema.BoolAttribute{
 										Optional:            true,
+										Computed:            true,
 										Description:         "Enables advertisement of the Extended Next Hop Encoding Capability (RFC 8950) to peers.",
 										MarkdownDescription: "Enables advertisement of the Extended Next Hop Encoding Capability (RFC 8950) to peers.",
 									},
@@ -415,6 +518,7 @@ func DefaultRouterResourceSchema(ctx context.Context) schema.Schema {
 									},
 								},
 								Optional:            true,
+								Computed:            true,
 								Description:         "Parameters related to the VPN IPv4 unicast AFI/SAFI.",
 								MarkdownDescription: "Parameters related to the VPN IPv4 unicast AFI/SAFI.",
 							},
@@ -425,6 +529,26 @@ func DefaultRouterResourceSchema(ctx context.Context) schema.Schema {
 										Description:         "Enables the VPN IPv6 Unicast AFI/SAFI.",
 										MarkdownDescription: "Enables the VPN IPv6 Unicast AFI/SAFI.",
 									},
+									"export_policies": schema.ListAttribute{
+										ElementType:         types.StringType,
+										Optional:            true,
+										Computed:            true,
+										Description:         "Reference to a Policy resource to use when evaluating route exports from the DefaultRouter for this address family.",
+										MarkdownDescription: "Reference to a Policy resource to use when evaluating route exports from the DefaultRouter for this address family.",
+										Validators: []validator.List{
+											listvalidator.SizeBetween(1, 5),
+										},
+									},
+									"import_policies": schema.ListAttribute{
+										ElementType:         types.StringType,
+										Optional:            true,
+										Computed:            true,
+										Description:         "Reference to a Policy resource to use when evaluating route imports into the DefaultRouter for this address family.",
+										MarkdownDescription: "Reference to a Policy resource to use when evaluating route imports into the DefaultRouter for this address family.",
+										Validators: []validator.List{
+											listvalidator.SizeBetween(1, 5),
+										},
+									},
 									"inter_asvpn": schema.BoolAttribute{
 										Optional:            true,
 										Computed:            true,
@@ -434,6 +558,7 @@ func DefaultRouterResourceSchema(ctx context.Context) schema.Schema {
 									},
 									"rapid_update": schema.BoolAttribute{
 										Optional:            true,
+										Computed:            true,
 										Description:         "Enables rapid update.",
 										MarkdownDescription: "Enables rapid update.",
 									},
@@ -451,6 +576,7 @@ func DefaultRouterResourceSchema(ctx context.Context) schema.Schema {
 									},
 								},
 								Optional:            true,
+								Computed:            true,
 								Description:         "Parameters related to the VPN IPv6 unicast AFI/SAFI.",
 								MarkdownDescription: "Parameters related to the VPN IPv6 unicast AFI/SAFI.",
 							},
@@ -468,16 +594,19 @@ func DefaultRouterResourceSchema(ctx context.Context) schema.Schema {
 							},
 						},
 						Optional:            true,
+						Computed:            true,
 						Description:         "BGP configuration.",
 						MarkdownDescription: "BGP configuration.",
 					},
 					"description": schema.StringAttribute{
 						Optional:            true,
+						Computed:            true,
 						Description:         "Sets the description on the Default router.",
 						MarkdownDescription: "Sets the description on the Default router.",
 					},
 					"ecmp": schema.Int64Attribute{
 						Optional:            true,
+						Computed:            true,
 						Description:         "Set the maximum number of ECMP paths for the DefaultRouter. This is supported only by some platforms, and will be ignored for others.",
 						MarkdownDescription: "Set the maximum number of ECMP paths for the DefaultRouter. This is supported only by some platforms, and will be ignored for others.",
 						Validators: []validator.Int64{
@@ -487,14 +616,52 @@ func DefaultRouterResourceSchema(ctx context.Context) schema.Schema {
 					"export_policies": schema.ListAttribute{
 						ElementType:         types.StringType,
 						Optional:            true,
+						Computed:            true,
 						Description:         "Reference to a Policy resource to use when evaluating route exports from the DefaultRouter.",
 						MarkdownDescription: "Reference to a Policy resource to use when evaluating route exports from the DefaultRouter.",
 					},
 					"import_policies": schema.ListAttribute{
 						ElementType:         types.StringType,
 						Optional:            true,
+						Computed:            true,
 						Description:         "Reference to a Policy resource to use when evaluating route imports into the DefaultRouter.",
 						MarkdownDescription: "Reference to a Policy resource to use when evaluating route imports into the DefaultRouter.",
+					},
+					"load_balancing": schema.SingleNestedAttribute{
+						Attributes: map[string]schema.Attribute{
+							"dynamic": schema.SingleNestedAttribute{
+								Attributes: map[string]schema.Attribute{
+									"prefixes": schema.ListAttribute{
+										ElementType:         types.StringType,
+										Optional:            true,
+										Computed:            true,
+										Description:         "List of IPv4 and/or IPv6 prefixes. Active routes in the FIB that are covered by this list are programmed with dynamic load balancing if conditions are met.",
+										MarkdownDescription: "List of IPv4 and/or IPv6 prefixes. Active routes in the FIB that are covered by this list are programmed with dynamic load balancing if conditions are met.",
+										Validators: []validator.List{
+											listvalidator.SizeAtLeast(1),
+										},
+									},
+								},
+								CustomType: DynamicType{
+									ObjectType: types.ObjectType{
+										AttrTypes: DynamicValue{}.AttributeTypes(ctx),
+									},
+								},
+								Optional:            true,
+								Computed:            true,
+								Description:         "Dynamic load balancing configuration.",
+								MarkdownDescription: "Dynamic load balancing configuration.",
+							},
+						},
+						CustomType: LoadBalancingType{
+							ObjectType: types.ObjectType{
+								AttrTypes: LoadBalancingValue{}.AttributeTypes(ctx),
+							},
+						},
+						Optional:            true,
+						Computed:            true,
+						Description:         "Load Balancing configuration.",
+						MarkdownDescription: "Load Balancing configuration.",
 					},
 					"node": schema.StringAttribute{
 						Required:            true,
@@ -520,6 +687,7 @@ func DefaultRouterResourceSchema(ctx context.Context) schema.Schema {
 							},
 						},
 						Optional:            true,
+						Computed:            true,
 						Description:         "Route leaking controlled by routing policies in and out of the DefaultRouter.",
 						MarkdownDescription: "Route leaking controlled by routing policies in and out of the DefaultRouter.",
 					},
@@ -545,6 +713,9 @@ func DefaultRouterResourceSchema(ctx context.Context) schema.Schema {
 						Computed:            true,
 						Description:         "Indicates the health score of the Router.",
 						MarkdownDescription: "Indicates the health score of the Router.",
+						Validators: []validator.Int64{
+							int64validator.AtMost(100),
+						},
 					},
 					"health_score_reason": schema.StringAttribute{
 						Optional:            true,
@@ -2078,6 +2249,24 @@ func (t SpecType) ValueFromObject(ctx context.Context, in basetypes.ObjectValue)
 			fmt.Sprintf(`import_policies expected to be basetypes.ListValue, was: %T`, importPoliciesAttribute))
 	}
 
+	loadBalancingAttribute, ok := attributes["load_balancing"]
+
+	if !ok {
+		diags.AddError(
+			"Attribute Missing",
+			`load_balancing is missing from object`)
+
+		return nil, diags
+	}
+
+	loadBalancingVal, ok := loadBalancingAttribute.(basetypes.ObjectValue)
+
+	if !ok {
+		diags.AddError(
+			"Attribute Wrong Type",
+			fmt.Sprintf(`load_balancing expected to be basetypes.ObjectValue, was: %T`, loadBalancingAttribute))
+	}
+
 	nodeAttribute, ok := attributes["node"]
 
 	if !ok {
@@ -2142,6 +2331,7 @@ func (t SpecType) ValueFromObject(ctx context.Context, in basetypes.ObjectValue)
 		Ecmp:           ecmpVal,
 		ExportPolicies: exportPoliciesVal,
 		ImportPolicies: importPoliciesVal,
+		LoadBalancing:  loadBalancingVal,
 		Node:           nodeVal,
 		RouteLeaking:   routeLeakingVal,
 		RouterId:       routerIdVal,
@@ -2302,6 +2492,24 @@ func NewSpecValue(attributeTypes map[string]attr.Type, attributes map[string]att
 			fmt.Sprintf(`import_policies expected to be basetypes.ListValue, was: %T`, importPoliciesAttribute))
 	}
 
+	loadBalancingAttribute, ok := attributes["load_balancing"]
+
+	if !ok {
+		diags.AddError(
+			"Attribute Missing",
+			`load_balancing is missing from object`)
+
+		return NewSpecValueUnknown(), diags
+	}
+
+	loadBalancingVal, ok := loadBalancingAttribute.(basetypes.ObjectValue)
+
+	if !ok {
+		diags.AddError(
+			"Attribute Wrong Type",
+			fmt.Sprintf(`load_balancing expected to be basetypes.ObjectValue, was: %T`, loadBalancingAttribute))
+	}
+
 	nodeAttribute, ok := attributes["node"]
 
 	if !ok {
@@ -2366,6 +2574,7 @@ func NewSpecValue(attributeTypes map[string]attr.Type, attributes map[string]att
 		Ecmp:           ecmpVal,
 		ExportPolicies: exportPoliciesVal,
 		ImportPolicies: importPoliciesVal,
+		LoadBalancing:  loadBalancingVal,
 		Node:           nodeVal,
 		RouteLeaking:   routeLeakingVal,
 		RouterId:       routerIdVal,
@@ -2446,6 +2655,7 @@ type SpecValue struct {
 	Ecmp           basetypes.Int64Value  `tfsdk:"ecmp"`
 	ExportPolicies basetypes.ListValue   `tfsdk:"export_policies"`
 	ImportPolicies basetypes.ListValue   `tfsdk:"import_policies"`
+	LoadBalancing  basetypes.ObjectValue `tfsdk:"load_balancing"`
 	Node           basetypes.StringValue `tfsdk:"node"`
 	RouteLeaking   basetypes.ObjectValue `tfsdk:"route_leaking"`
 	RouterId       basetypes.StringValue `tfsdk:"router_id"`
@@ -2453,7 +2663,7 @@ type SpecValue struct {
 }
 
 func (v SpecValue) ToTerraformValue(ctx context.Context) (tftypes.Value, error) {
-	attrTypes := make(map[string]tftypes.Type, 8)
+	attrTypes := make(map[string]tftypes.Type, 9)
 
 	var val tftypes.Value
 	var err error
@@ -2469,6 +2679,9 @@ func (v SpecValue) ToTerraformValue(ctx context.Context) (tftypes.Value, error) 
 	attrTypes["import_policies"] = basetypes.ListType{
 		ElemType: types.StringType,
 	}.TerraformType(ctx)
+	attrTypes["load_balancing"] = basetypes.ObjectType{
+		AttrTypes: LoadBalancingValue{}.AttributeTypes(ctx),
+	}.TerraformType(ctx)
 	attrTypes["node"] = basetypes.StringType{}.TerraformType(ctx)
 	attrTypes["route_leaking"] = basetypes.ObjectType{
 		AttrTypes: RouteLeakingValue{}.AttributeTypes(ctx),
@@ -2479,7 +2692,7 @@ func (v SpecValue) ToTerraformValue(ctx context.Context) (tftypes.Value, error) 
 
 	switch v.state {
 	case attr.ValueStateKnown:
-		vals := make(map[string]tftypes.Value, 8)
+		vals := make(map[string]tftypes.Value, 9)
 
 		val, err = v.Bgp.ToTerraformValue(ctx)
 
@@ -2520,6 +2733,14 @@ func (v SpecValue) ToTerraformValue(ctx context.Context) (tftypes.Value, error) 
 		}
 
 		vals["import_policies"] = val
+
+		val, err = v.LoadBalancing.ToTerraformValue(ctx)
+
+		if err != nil {
+			return tftypes.NewValue(objectType, tftypes.UnknownValue), err
+		}
+
+		vals["load_balancing"] = val
 
 		val, err = v.Node.ToTerraformValue(ctx)
 
@@ -2595,6 +2816,27 @@ func (v SpecValue) ToObjectValue(ctx context.Context) (basetypes.ObjectValue, di
 		)
 	}
 
+	var loadBalancing basetypes.ObjectValue
+
+	if v.LoadBalancing.IsNull() {
+		loadBalancing = types.ObjectNull(
+			LoadBalancingValue{}.AttributeTypes(ctx),
+		)
+	}
+
+	if v.LoadBalancing.IsUnknown() {
+		loadBalancing = types.ObjectUnknown(
+			LoadBalancingValue{}.AttributeTypes(ctx),
+		)
+	}
+
+	if !v.LoadBalancing.IsNull() && !v.LoadBalancing.IsUnknown() {
+		loadBalancing = types.ObjectValueMust(
+			LoadBalancingValue{}.AttributeTypes(ctx),
+			v.LoadBalancing.Attributes(),
+		)
+	}
+
 	var routeLeaking basetypes.ObjectValue
 
 	if v.RouteLeaking.IsNull() {
@@ -2641,6 +2883,9 @@ func (v SpecValue) ToObjectValue(ctx context.Context) (basetypes.ObjectValue, di
 			"import_policies": basetypes.ListType{
 				ElemType: types.StringType,
 			},
+			"load_balancing": basetypes.ObjectType{
+				AttrTypes: LoadBalancingValue{}.AttributeTypes(ctx),
+			},
 			"node": basetypes.StringType{},
 			"route_leaking": basetypes.ObjectType{
 				AttrTypes: RouteLeakingValue{}.AttributeTypes(ctx),
@@ -2674,6 +2919,9 @@ func (v SpecValue) ToObjectValue(ctx context.Context) (basetypes.ObjectValue, di
 			"import_policies": basetypes.ListType{
 				ElemType: types.StringType,
 			},
+			"load_balancing": basetypes.ObjectType{
+				AttrTypes: LoadBalancingValue{}.AttributeTypes(ctx),
+			},
 			"node": basetypes.StringType{},
 			"route_leaking": basetypes.ObjectType{
 				AttrTypes: RouteLeakingValue{}.AttributeTypes(ctx),
@@ -2693,6 +2941,9 @@ func (v SpecValue) ToObjectValue(ctx context.Context) (basetypes.ObjectValue, di
 		},
 		"import_policies": basetypes.ListType{
 			ElemType: types.StringType,
+		},
+		"load_balancing": basetypes.ObjectType{
+			AttrTypes: LoadBalancingValue{}.AttributeTypes(ctx),
 		},
 		"node": basetypes.StringType{},
 		"route_leaking": basetypes.ObjectType{
@@ -2717,6 +2968,7 @@ func (v SpecValue) ToObjectValue(ctx context.Context) (basetypes.ObjectValue, di
 			"ecmp":            v.Ecmp,
 			"export_policies": exportPoliciesVal,
 			"import_policies": importPoliciesVal,
+			"load_balancing":  loadBalancing,
 			"node":            v.Node,
 			"route_leaking":   routeLeaking,
 			"router_id":       v.RouterId,
@@ -2760,6 +3012,10 @@ func (v SpecValue) Equal(o attr.Value) bool {
 		return false
 	}
 
+	if !v.LoadBalancing.Equal(other.LoadBalancing) {
+		return false
+	}
+
 	if !v.Node.Equal(other.Node) {
 		return false
 	}
@@ -2795,6 +3051,9 @@ func (v SpecValue) AttributeTypes(ctx context.Context) map[string]attr.Type {
 		},
 		"import_policies": basetypes.ListType{
 			ElemType: types.StringType,
+		},
+		"load_balancing": basetypes.ObjectType{
+			AttrTypes: LoadBalancingValue{}.AttributeTypes(ctx),
 		},
 		"node": basetypes.StringType{},
 		"route_leaking": basetypes.ObjectType{
@@ -4094,6 +4353,42 @@ func (t Ipv4UnicastType) ValueFromObject(ctx context.Context, in basetypes.Objec
 			fmt.Sprintf(`enabled expected to be basetypes.BoolValue, was: %T`, enabledAttribute))
 	}
 
+	exportPoliciesAttribute, ok := attributes["export_policies"]
+
+	if !ok {
+		diags.AddError(
+			"Attribute Missing",
+			`export_policies is missing from object`)
+
+		return nil, diags
+	}
+
+	exportPoliciesVal, ok := exportPoliciesAttribute.(basetypes.ListValue)
+
+	if !ok {
+		diags.AddError(
+			"Attribute Wrong Type",
+			fmt.Sprintf(`export_policies expected to be basetypes.ListValue, was: %T`, exportPoliciesAttribute))
+	}
+
+	importPoliciesAttribute, ok := attributes["import_policies"]
+
+	if !ok {
+		diags.AddError(
+			"Attribute Missing",
+			`import_policies is missing from object`)
+
+		return nil, diags
+	}
+
+	importPoliciesVal, ok := importPoliciesAttribute.(basetypes.ListValue)
+
+	if !ok {
+		diags.AddError(
+			"Attribute Wrong Type",
+			fmt.Sprintf(`import_policies expected to be basetypes.ListValue, was: %T`, importPoliciesAttribute))
+	}
+
 	multipathAttribute, ok := attributes["multipath"]
 
 	if !ok {
@@ -4155,6 +4450,8 @@ func (t Ipv4UnicastType) ValueFromObject(ctx context.Context, in basetypes.Objec
 	return Ipv4UnicastValue{
 		AdvertiseIpv6NextHops: advertiseIpv6NextHopsVal,
 		Enabled:               enabledVal,
+		ExportPolicies:        exportPoliciesVal,
+		ImportPolicies:        importPoliciesVal,
 		Multipath:             multipathVal,
 		RapidUpdate:           rapidUpdateVal,
 		ReceiveIpv6NextHops:   receiveIpv6NextHopsVal,
@@ -4261,6 +4558,42 @@ func NewIpv4UnicastValue(attributeTypes map[string]attr.Type, attributes map[str
 			fmt.Sprintf(`enabled expected to be basetypes.BoolValue, was: %T`, enabledAttribute))
 	}
 
+	exportPoliciesAttribute, ok := attributes["export_policies"]
+
+	if !ok {
+		diags.AddError(
+			"Attribute Missing",
+			`export_policies is missing from object`)
+
+		return NewIpv4UnicastValueUnknown(), diags
+	}
+
+	exportPoliciesVal, ok := exportPoliciesAttribute.(basetypes.ListValue)
+
+	if !ok {
+		diags.AddError(
+			"Attribute Wrong Type",
+			fmt.Sprintf(`export_policies expected to be basetypes.ListValue, was: %T`, exportPoliciesAttribute))
+	}
+
+	importPoliciesAttribute, ok := attributes["import_policies"]
+
+	if !ok {
+		diags.AddError(
+			"Attribute Missing",
+			`import_policies is missing from object`)
+
+		return NewIpv4UnicastValueUnknown(), diags
+	}
+
+	importPoliciesVal, ok := importPoliciesAttribute.(basetypes.ListValue)
+
+	if !ok {
+		diags.AddError(
+			"Attribute Wrong Type",
+			fmt.Sprintf(`import_policies expected to be basetypes.ListValue, was: %T`, importPoliciesAttribute))
+	}
+
 	multipathAttribute, ok := attributes["multipath"]
 
 	if !ok {
@@ -4322,6 +4655,8 @@ func NewIpv4UnicastValue(attributeTypes map[string]attr.Type, attributes map[str
 	return Ipv4UnicastValue{
 		AdvertiseIpv6NextHops: advertiseIpv6NextHopsVal,
 		Enabled:               enabledVal,
+		ExportPolicies:        exportPoliciesVal,
+		ImportPolicies:        importPoliciesVal,
 		Multipath:             multipathVal,
 		RapidUpdate:           rapidUpdateVal,
 		ReceiveIpv6NextHops:   receiveIpv6NextHopsVal,
@@ -4399,6 +4734,8 @@ var _ basetypes.ObjectValuable = Ipv4UnicastValue{}
 type Ipv4UnicastValue struct {
 	AdvertiseIpv6NextHops basetypes.BoolValue   `tfsdk:"advertise_ipv6_next_hops"`
 	Enabled               basetypes.BoolValue   `tfsdk:"enabled"`
+	ExportPolicies        basetypes.ListValue   `tfsdk:"export_policies"`
+	ImportPolicies        basetypes.ListValue   `tfsdk:"import_policies"`
 	Multipath             basetypes.ObjectValue `tfsdk:"multipath"`
 	RapidUpdate           basetypes.BoolValue   `tfsdk:"rapid_update"`
 	ReceiveIpv6NextHops   basetypes.BoolValue   `tfsdk:"receive_ipv6_next_hops"`
@@ -4406,13 +4743,19 @@ type Ipv4UnicastValue struct {
 }
 
 func (v Ipv4UnicastValue) ToTerraformValue(ctx context.Context) (tftypes.Value, error) {
-	attrTypes := make(map[string]tftypes.Type, 5)
+	attrTypes := make(map[string]tftypes.Type, 7)
 
 	var val tftypes.Value
 	var err error
 
 	attrTypes["advertise_ipv6_next_hops"] = basetypes.BoolType{}.TerraformType(ctx)
 	attrTypes["enabled"] = basetypes.BoolType{}.TerraformType(ctx)
+	attrTypes["export_policies"] = basetypes.ListType{
+		ElemType: types.StringType,
+	}.TerraformType(ctx)
+	attrTypes["import_policies"] = basetypes.ListType{
+		ElemType: types.StringType,
+	}.TerraformType(ctx)
 	attrTypes["multipath"] = basetypes.ObjectType{
 		AttrTypes: MultipathValue{}.AttributeTypes(ctx),
 	}.TerraformType(ctx)
@@ -4423,7 +4766,7 @@ func (v Ipv4UnicastValue) ToTerraformValue(ctx context.Context) (tftypes.Value, 
 
 	switch v.state {
 	case attr.ValueStateKnown:
-		vals := make(map[string]tftypes.Value, 5)
+		vals := make(map[string]tftypes.Value, 7)
 
 		val, err = v.AdvertiseIpv6NextHops.ToTerraformValue(ctx)
 
@@ -4440,6 +4783,22 @@ func (v Ipv4UnicastValue) ToTerraformValue(ctx context.Context) (tftypes.Value, 
 		}
 
 		vals["enabled"] = val
+
+		val, err = v.ExportPolicies.ToTerraformValue(ctx)
+
+		if err != nil {
+			return tftypes.NewValue(objectType, tftypes.UnknownValue), err
+		}
+
+		vals["export_policies"] = val
+
+		val, err = v.ImportPolicies.ToTerraformValue(ctx)
+
+		if err != nil {
+			return tftypes.NewValue(objectType, tftypes.UnknownValue), err
+		}
+
+		vals["import_policies"] = val
 
 		val, err = v.Multipath.ToTerraformValue(ctx)
 
@@ -4515,9 +4874,75 @@ func (v Ipv4UnicastValue) ToObjectValue(ctx context.Context) (basetypes.ObjectVa
 		)
 	}
 
+	var exportPoliciesVal basetypes.ListValue
+	switch {
+	case v.ExportPolicies.IsUnknown():
+		exportPoliciesVal = types.ListUnknown(types.StringType)
+	case v.ExportPolicies.IsNull():
+		exportPoliciesVal = types.ListNull(types.StringType)
+	default:
+		var d diag.Diagnostics
+		exportPoliciesVal, d = types.ListValue(types.StringType, v.ExportPolicies.Elements())
+		diags.Append(d...)
+	}
+
+	if diags.HasError() {
+		return types.ObjectUnknown(map[string]attr.Type{
+			"advertise_ipv6_next_hops": basetypes.BoolType{},
+			"enabled":                  basetypes.BoolType{},
+			"export_policies": basetypes.ListType{
+				ElemType: types.StringType,
+			},
+			"import_policies": basetypes.ListType{
+				ElemType: types.StringType,
+			},
+			"multipath": basetypes.ObjectType{
+				AttrTypes: MultipathValue{}.AttributeTypes(ctx),
+			},
+			"rapid_update":           basetypes.BoolType{},
+			"receive_ipv6_next_hops": basetypes.BoolType{},
+		}), diags
+	}
+
+	var importPoliciesVal basetypes.ListValue
+	switch {
+	case v.ImportPolicies.IsUnknown():
+		importPoliciesVal = types.ListUnknown(types.StringType)
+	case v.ImportPolicies.IsNull():
+		importPoliciesVal = types.ListNull(types.StringType)
+	default:
+		var d diag.Diagnostics
+		importPoliciesVal, d = types.ListValue(types.StringType, v.ImportPolicies.Elements())
+		diags.Append(d...)
+	}
+
+	if diags.HasError() {
+		return types.ObjectUnknown(map[string]attr.Type{
+			"advertise_ipv6_next_hops": basetypes.BoolType{},
+			"enabled":                  basetypes.BoolType{},
+			"export_policies": basetypes.ListType{
+				ElemType: types.StringType,
+			},
+			"import_policies": basetypes.ListType{
+				ElemType: types.StringType,
+			},
+			"multipath": basetypes.ObjectType{
+				AttrTypes: MultipathValue{}.AttributeTypes(ctx),
+			},
+			"rapid_update":           basetypes.BoolType{},
+			"receive_ipv6_next_hops": basetypes.BoolType{},
+		}), diags
+	}
+
 	attributeTypes := map[string]attr.Type{
 		"advertise_ipv6_next_hops": basetypes.BoolType{},
 		"enabled":                  basetypes.BoolType{},
+		"export_policies": basetypes.ListType{
+			ElemType: types.StringType,
+		},
+		"import_policies": basetypes.ListType{
+			ElemType: types.StringType,
+		},
 		"multipath": basetypes.ObjectType{
 			AttrTypes: MultipathValue{}.AttributeTypes(ctx),
 		},
@@ -4538,6 +4963,8 @@ func (v Ipv4UnicastValue) ToObjectValue(ctx context.Context) (basetypes.ObjectVa
 		map[string]attr.Value{
 			"advertise_ipv6_next_hops": v.AdvertiseIpv6NextHops,
 			"enabled":                  v.Enabled,
+			"export_policies":          exportPoliciesVal,
+			"import_policies":          importPoliciesVal,
 			"multipath":                multipath,
 			"rapid_update":             v.RapidUpdate,
 			"receive_ipv6_next_hops":   v.ReceiveIpv6NextHops,
@@ -4569,6 +4996,14 @@ func (v Ipv4UnicastValue) Equal(o attr.Value) bool {
 		return false
 	}
 
+	if !v.ExportPolicies.Equal(other.ExportPolicies) {
+		return false
+	}
+
+	if !v.ImportPolicies.Equal(other.ImportPolicies) {
+		return false
+	}
+
 	if !v.Multipath.Equal(other.Multipath) {
 		return false
 	}
@@ -4596,6 +5031,12 @@ func (v Ipv4UnicastValue) AttributeTypes(ctx context.Context) map[string]attr.Ty
 	return map[string]attr.Type{
 		"advertise_ipv6_next_hops": basetypes.BoolType{},
 		"enabled":                  basetypes.BoolType{},
+		"export_policies": basetypes.ListType{
+			ElemType: types.StringType,
+		},
+		"import_policies": basetypes.ListType{
+			ElemType: types.StringType,
+		},
 		"multipath": basetypes.ObjectType{
 			AttrTypes: MultipathValue{}.AttributeTypes(ctx),
 		},
@@ -5026,6 +5467,42 @@ func (t Ipv6UnicastType) ValueFromObject(ctx context.Context, in basetypes.Objec
 			fmt.Sprintf(`enabled expected to be basetypes.BoolValue, was: %T`, enabledAttribute))
 	}
 
+	exportPoliciesAttribute, ok := attributes["export_policies"]
+
+	if !ok {
+		diags.AddError(
+			"Attribute Missing",
+			`export_policies is missing from object`)
+
+		return nil, diags
+	}
+
+	exportPoliciesVal, ok := exportPoliciesAttribute.(basetypes.ListValue)
+
+	if !ok {
+		diags.AddError(
+			"Attribute Wrong Type",
+			fmt.Sprintf(`export_policies expected to be basetypes.ListValue, was: %T`, exportPoliciesAttribute))
+	}
+
+	importPoliciesAttribute, ok := attributes["import_policies"]
+
+	if !ok {
+		diags.AddError(
+			"Attribute Missing",
+			`import_policies is missing from object`)
+
+		return nil, diags
+	}
+
+	importPoliciesVal, ok := importPoliciesAttribute.(basetypes.ListValue)
+
+	if !ok {
+		diags.AddError(
+			"Attribute Wrong Type",
+			fmt.Sprintf(`import_policies expected to be basetypes.ListValue, was: %T`, importPoliciesAttribute))
+	}
+
 	multipath1Attribute, ok := attributes["multipath"]
 
 	if !ok {
@@ -5067,10 +5544,12 @@ func (t Ipv6UnicastType) ValueFromObject(ctx context.Context, in basetypes.Objec
 	}
 
 	return Ipv6UnicastValue{
-		Enabled:     enabledVal,
-		Multipath1:  multipath1Val,
-		RapidUpdate: rapidUpdateVal,
-		state:       attr.ValueStateKnown,
+		Enabled:        enabledVal,
+		ExportPolicies: exportPoliciesVal,
+		ImportPolicies: importPoliciesVal,
+		Multipath1:     multipath1Val,
+		RapidUpdate:    rapidUpdateVal,
+		state:          attr.ValueStateKnown,
 	}, diags
 }
 
@@ -5155,6 +5634,42 @@ func NewIpv6UnicastValue(attributeTypes map[string]attr.Type, attributes map[str
 			fmt.Sprintf(`enabled expected to be basetypes.BoolValue, was: %T`, enabledAttribute))
 	}
 
+	exportPoliciesAttribute, ok := attributes["export_policies"]
+
+	if !ok {
+		diags.AddError(
+			"Attribute Missing",
+			`export_policies is missing from object`)
+
+		return NewIpv6UnicastValueUnknown(), diags
+	}
+
+	exportPoliciesVal, ok := exportPoliciesAttribute.(basetypes.ListValue)
+
+	if !ok {
+		diags.AddError(
+			"Attribute Wrong Type",
+			fmt.Sprintf(`export_policies expected to be basetypes.ListValue, was: %T`, exportPoliciesAttribute))
+	}
+
+	importPoliciesAttribute, ok := attributes["import_policies"]
+
+	if !ok {
+		diags.AddError(
+			"Attribute Missing",
+			`import_policies is missing from object`)
+
+		return NewIpv6UnicastValueUnknown(), diags
+	}
+
+	importPoliciesVal, ok := importPoliciesAttribute.(basetypes.ListValue)
+
+	if !ok {
+		diags.AddError(
+			"Attribute Wrong Type",
+			fmt.Sprintf(`import_policies expected to be basetypes.ListValue, was: %T`, importPoliciesAttribute))
+	}
+
 	multipath1Attribute, ok := attributes["multipath"]
 
 	if !ok {
@@ -5196,10 +5711,12 @@ func NewIpv6UnicastValue(attributeTypes map[string]attr.Type, attributes map[str
 	}
 
 	return Ipv6UnicastValue{
-		Enabled:     enabledVal,
-		Multipath1:  multipath1Val,
-		RapidUpdate: rapidUpdateVal,
-		state:       attr.ValueStateKnown,
+		Enabled:        enabledVal,
+		ExportPolicies: exportPoliciesVal,
+		ImportPolicies: importPoliciesVal,
+		Multipath1:     multipath1Val,
+		RapidUpdate:    rapidUpdateVal,
+		state:          attr.ValueStateKnown,
 	}, diags
 }
 
@@ -5271,19 +5788,27 @@ func (t Ipv6UnicastType) ValueType(ctx context.Context) attr.Value {
 var _ basetypes.ObjectValuable = Ipv6UnicastValue{}
 
 type Ipv6UnicastValue struct {
-	Enabled     basetypes.BoolValue   `tfsdk:"enabled"`
-	Multipath1  basetypes.ObjectValue `tfsdk:"multipath"`
-	RapidUpdate basetypes.BoolValue   `tfsdk:"rapid_update"`
-	state       attr.ValueState
+	Enabled        basetypes.BoolValue   `tfsdk:"enabled"`
+	ExportPolicies basetypes.ListValue   `tfsdk:"export_policies"`
+	ImportPolicies basetypes.ListValue   `tfsdk:"import_policies"`
+	Multipath1     basetypes.ObjectValue `tfsdk:"multipath"`
+	RapidUpdate    basetypes.BoolValue   `tfsdk:"rapid_update"`
+	state          attr.ValueState
 }
 
 func (v Ipv6UnicastValue) ToTerraformValue(ctx context.Context) (tftypes.Value, error) {
-	attrTypes := make(map[string]tftypes.Type, 3)
+	attrTypes := make(map[string]tftypes.Type, 5)
 
 	var val tftypes.Value
 	var err error
 
 	attrTypes["enabled"] = basetypes.BoolType{}.TerraformType(ctx)
+	attrTypes["export_policies"] = basetypes.ListType{
+		ElemType: types.StringType,
+	}.TerraformType(ctx)
+	attrTypes["import_policies"] = basetypes.ListType{
+		ElemType: types.StringType,
+	}.TerraformType(ctx)
 	attrTypes["multipath"] = basetypes.ObjectType{
 		AttrTypes: Multipath1Value{}.AttributeTypes(ctx),
 	}.TerraformType(ctx)
@@ -5293,7 +5818,7 @@ func (v Ipv6UnicastValue) ToTerraformValue(ctx context.Context) (tftypes.Value, 
 
 	switch v.state {
 	case attr.ValueStateKnown:
-		vals := make(map[string]tftypes.Value, 3)
+		vals := make(map[string]tftypes.Value, 5)
 
 		val, err = v.Enabled.ToTerraformValue(ctx)
 
@@ -5302,6 +5827,22 @@ func (v Ipv6UnicastValue) ToTerraformValue(ctx context.Context) (tftypes.Value, 
 		}
 
 		vals["enabled"] = val
+
+		val, err = v.ExportPolicies.ToTerraformValue(ctx)
+
+		if err != nil {
+			return tftypes.NewValue(objectType, tftypes.UnknownValue), err
+		}
+
+		vals["export_policies"] = val
+
+		val, err = v.ImportPolicies.ToTerraformValue(ctx)
+
+		if err != nil {
+			return tftypes.NewValue(objectType, tftypes.UnknownValue), err
+		}
+
+		vals["import_policies"] = val
 
 		val, err = v.Multipath1.ToTerraformValue(ctx)
 
@@ -5369,8 +5910,70 @@ func (v Ipv6UnicastValue) ToObjectValue(ctx context.Context) (basetypes.ObjectVa
 		)
 	}
 
+	var exportPoliciesVal basetypes.ListValue
+	switch {
+	case v.ExportPolicies.IsUnknown():
+		exportPoliciesVal = types.ListUnknown(types.StringType)
+	case v.ExportPolicies.IsNull():
+		exportPoliciesVal = types.ListNull(types.StringType)
+	default:
+		var d diag.Diagnostics
+		exportPoliciesVal, d = types.ListValue(types.StringType, v.ExportPolicies.Elements())
+		diags.Append(d...)
+	}
+
+	if diags.HasError() {
+		return types.ObjectUnknown(map[string]attr.Type{
+			"enabled": basetypes.BoolType{},
+			"export_policies": basetypes.ListType{
+				ElemType: types.StringType,
+			},
+			"import_policies": basetypes.ListType{
+				ElemType: types.StringType,
+			},
+			"multipath": basetypes.ObjectType{
+				AttrTypes: Multipath1Value{}.AttributeTypes(ctx),
+			},
+			"rapid_update": basetypes.BoolType{},
+		}), diags
+	}
+
+	var importPoliciesVal basetypes.ListValue
+	switch {
+	case v.ImportPolicies.IsUnknown():
+		importPoliciesVal = types.ListUnknown(types.StringType)
+	case v.ImportPolicies.IsNull():
+		importPoliciesVal = types.ListNull(types.StringType)
+	default:
+		var d diag.Diagnostics
+		importPoliciesVal, d = types.ListValue(types.StringType, v.ImportPolicies.Elements())
+		diags.Append(d...)
+	}
+
+	if diags.HasError() {
+		return types.ObjectUnknown(map[string]attr.Type{
+			"enabled": basetypes.BoolType{},
+			"export_policies": basetypes.ListType{
+				ElemType: types.StringType,
+			},
+			"import_policies": basetypes.ListType{
+				ElemType: types.StringType,
+			},
+			"multipath": basetypes.ObjectType{
+				AttrTypes: Multipath1Value{}.AttributeTypes(ctx),
+			},
+			"rapid_update": basetypes.BoolType{},
+		}), diags
+	}
+
 	attributeTypes := map[string]attr.Type{
 		"enabled": basetypes.BoolType{},
+		"export_policies": basetypes.ListType{
+			ElemType: types.StringType,
+		},
+		"import_policies": basetypes.ListType{
+			ElemType: types.StringType,
+		},
 		"multipath": basetypes.ObjectType{
 			AttrTypes: Multipath1Value{}.AttributeTypes(ctx),
 		},
@@ -5388,9 +5991,11 @@ func (v Ipv6UnicastValue) ToObjectValue(ctx context.Context) (basetypes.ObjectVa
 	objVal, diags := types.ObjectValue(
 		attributeTypes,
 		map[string]attr.Value{
-			"enabled":      v.Enabled,
-			"multipath":    multipath1,
-			"rapid_update": v.RapidUpdate,
+			"enabled":         v.Enabled,
+			"export_policies": exportPoliciesVal,
+			"import_policies": importPoliciesVal,
+			"multipath":       multipath1,
+			"rapid_update":    v.RapidUpdate,
 		})
 
 	return objVal, diags
@@ -5412,6 +6017,14 @@ func (v Ipv6UnicastValue) Equal(o attr.Value) bool {
 	}
 
 	if !v.Enabled.Equal(other.Enabled) {
+		return false
+	}
+
+	if !v.ExportPolicies.Equal(other.ExportPolicies) {
+		return false
+	}
+
+	if !v.ImportPolicies.Equal(other.ImportPolicies) {
 		return false
 	}
 
@@ -5437,6 +6050,12 @@ func (v Ipv6UnicastValue) Type(ctx context.Context) attr.Type {
 func (v Ipv6UnicastValue) AttributeTypes(ctx context.Context) map[string]attr.Type {
 	return map[string]attr.Type{
 		"enabled": basetypes.BoolType{},
+		"export_policies": basetypes.ListType{
+			ElemType: types.StringType,
+		},
+		"import_policies": basetypes.ListType{
+			ElemType: types.StringType,
+		},
 		"multipath": basetypes.ObjectType{
 			AttrTypes: Multipath1Value{}.AttributeTypes(ctx),
 		},
@@ -5884,6 +6503,42 @@ func (t L2VpnEvpnType) ValueFromObject(ctx context.Context, in basetypes.ObjectV
 			fmt.Sprintf(`enabled expected to be basetypes.BoolValue, was: %T`, enabledAttribute))
 	}
 
+	exportPoliciesAttribute, ok := attributes["export_policies"]
+
+	if !ok {
+		diags.AddError(
+			"Attribute Missing",
+			`export_policies is missing from object`)
+
+		return nil, diags
+	}
+
+	exportPoliciesVal, ok := exportPoliciesAttribute.(basetypes.ListValue)
+
+	if !ok {
+		diags.AddError(
+			"Attribute Wrong Type",
+			fmt.Sprintf(`export_policies expected to be basetypes.ListValue, was: %T`, exportPoliciesAttribute))
+	}
+
+	importPoliciesAttribute, ok := attributes["import_policies"]
+
+	if !ok {
+		diags.AddError(
+			"Attribute Missing",
+			`import_policies is missing from object`)
+
+		return nil, diags
+	}
+
+	importPoliciesVal, ok := importPoliciesAttribute.(basetypes.ListValue)
+
+	if !ok {
+		diags.AddError(
+			"Attribute Wrong Type",
+			fmt.Sprintf(`import_policies expected to be basetypes.ListValue, was: %T`, importPoliciesAttribute))
+	}
+
 	interAsvpnAttribute, ok := attributes["inter_asvpn"]
 
 	if !ok {
@@ -5963,6 +6618,8 @@ func (t L2VpnEvpnType) ValueFromObject(ctx context.Context, in basetypes.ObjectV
 	return L2VpnEvpnValue{
 		AdvertiseIpv6NextHops: advertiseIpv6NextHopsVal,
 		Enabled:               enabledVal,
+		ExportPolicies:        exportPoliciesVal,
+		ImportPolicies:        importPoliciesVal,
 		InterAsvpn:            interAsvpnVal,
 		Multipath2:            multipath2Val,
 		RapidUpdate:           rapidUpdateVal,
@@ -6070,6 +6727,42 @@ func NewL2VpnEvpnValue(attributeTypes map[string]attr.Type, attributes map[strin
 			fmt.Sprintf(`enabled expected to be basetypes.BoolValue, was: %T`, enabledAttribute))
 	}
 
+	exportPoliciesAttribute, ok := attributes["export_policies"]
+
+	if !ok {
+		diags.AddError(
+			"Attribute Missing",
+			`export_policies is missing from object`)
+
+		return NewL2VpnEvpnValueUnknown(), diags
+	}
+
+	exportPoliciesVal, ok := exportPoliciesAttribute.(basetypes.ListValue)
+
+	if !ok {
+		diags.AddError(
+			"Attribute Wrong Type",
+			fmt.Sprintf(`export_policies expected to be basetypes.ListValue, was: %T`, exportPoliciesAttribute))
+	}
+
+	importPoliciesAttribute, ok := attributes["import_policies"]
+
+	if !ok {
+		diags.AddError(
+			"Attribute Missing",
+			`import_policies is missing from object`)
+
+		return NewL2VpnEvpnValueUnknown(), diags
+	}
+
+	importPoliciesVal, ok := importPoliciesAttribute.(basetypes.ListValue)
+
+	if !ok {
+		diags.AddError(
+			"Attribute Wrong Type",
+			fmt.Sprintf(`import_policies expected to be basetypes.ListValue, was: %T`, importPoliciesAttribute))
+	}
+
 	interAsvpnAttribute, ok := attributes["inter_asvpn"]
 
 	if !ok {
@@ -6149,6 +6842,8 @@ func NewL2VpnEvpnValue(attributeTypes map[string]attr.Type, attributes map[strin
 	return L2VpnEvpnValue{
 		AdvertiseIpv6NextHops: advertiseIpv6NextHopsVal,
 		Enabled:               enabledVal,
+		ExportPolicies:        exportPoliciesVal,
+		ImportPolicies:        importPoliciesVal,
 		InterAsvpn:            interAsvpnVal,
 		Multipath2:            multipath2Val,
 		RapidUpdate:           rapidUpdateVal,
@@ -6227,6 +6922,8 @@ var _ basetypes.ObjectValuable = L2VpnEvpnValue{}
 type L2VpnEvpnValue struct {
 	AdvertiseIpv6NextHops basetypes.BoolValue   `tfsdk:"advertise_ipv6_next_hops"`
 	Enabled               basetypes.BoolValue   `tfsdk:"enabled"`
+	ExportPolicies        basetypes.ListValue   `tfsdk:"export_policies"`
+	ImportPolicies        basetypes.ListValue   `tfsdk:"import_policies"`
 	InterAsvpn            basetypes.BoolValue   `tfsdk:"inter_asvpn"`
 	Multipath2            basetypes.ObjectValue `tfsdk:"multipath"`
 	RapidUpdate           basetypes.BoolValue   `tfsdk:"rapid_update"`
@@ -6235,13 +6932,19 @@ type L2VpnEvpnValue struct {
 }
 
 func (v L2VpnEvpnValue) ToTerraformValue(ctx context.Context) (tftypes.Value, error) {
-	attrTypes := make(map[string]tftypes.Type, 6)
+	attrTypes := make(map[string]tftypes.Type, 8)
 
 	var val tftypes.Value
 	var err error
 
 	attrTypes["advertise_ipv6_next_hops"] = basetypes.BoolType{}.TerraformType(ctx)
 	attrTypes["enabled"] = basetypes.BoolType{}.TerraformType(ctx)
+	attrTypes["export_policies"] = basetypes.ListType{
+		ElemType: types.StringType,
+	}.TerraformType(ctx)
+	attrTypes["import_policies"] = basetypes.ListType{
+		ElemType: types.StringType,
+	}.TerraformType(ctx)
 	attrTypes["inter_asvpn"] = basetypes.BoolType{}.TerraformType(ctx)
 	attrTypes["multipath"] = basetypes.ObjectType{
 		AttrTypes: Multipath2Value{}.AttributeTypes(ctx),
@@ -6253,7 +6956,7 @@ func (v L2VpnEvpnValue) ToTerraformValue(ctx context.Context) (tftypes.Value, er
 
 	switch v.state {
 	case attr.ValueStateKnown:
-		vals := make(map[string]tftypes.Value, 6)
+		vals := make(map[string]tftypes.Value, 8)
 
 		val, err = v.AdvertiseIpv6NextHops.ToTerraformValue(ctx)
 
@@ -6270,6 +6973,22 @@ func (v L2VpnEvpnValue) ToTerraformValue(ctx context.Context) (tftypes.Value, er
 		}
 
 		vals["enabled"] = val
+
+		val, err = v.ExportPolicies.ToTerraformValue(ctx)
+
+		if err != nil {
+			return tftypes.NewValue(objectType, tftypes.UnknownValue), err
+		}
+
+		vals["export_policies"] = val
+
+		val, err = v.ImportPolicies.ToTerraformValue(ctx)
+
+		if err != nil {
+			return tftypes.NewValue(objectType, tftypes.UnknownValue), err
+		}
+
+		vals["import_policies"] = val
 
 		val, err = v.InterAsvpn.ToTerraformValue(ctx)
 
@@ -6353,10 +7072,78 @@ func (v L2VpnEvpnValue) ToObjectValue(ctx context.Context) (basetypes.ObjectValu
 		)
 	}
 
+	var exportPoliciesVal basetypes.ListValue
+	switch {
+	case v.ExportPolicies.IsUnknown():
+		exportPoliciesVal = types.ListUnknown(types.StringType)
+	case v.ExportPolicies.IsNull():
+		exportPoliciesVal = types.ListNull(types.StringType)
+	default:
+		var d diag.Diagnostics
+		exportPoliciesVal, d = types.ListValue(types.StringType, v.ExportPolicies.Elements())
+		diags.Append(d...)
+	}
+
+	if diags.HasError() {
+		return types.ObjectUnknown(map[string]attr.Type{
+			"advertise_ipv6_next_hops": basetypes.BoolType{},
+			"enabled":                  basetypes.BoolType{},
+			"export_policies": basetypes.ListType{
+				ElemType: types.StringType,
+			},
+			"import_policies": basetypes.ListType{
+				ElemType: types.StringType,
+			},
+			"inter_asvpn": basetypes.BoolType{},
+			"multipath": basetypes.ObjectType{
+				AttrTypes: Multipath2Value{}.AttributeTypes(ctx),
+			},
+			"rapid_update":      basetypes.BoolType{},
+			"retain_all_routes": basetypes.BoolType{},
+		}), diags
+	}
+
+	var importPoliciesVal basetypes.ListValue
+	switch {
+	case v.ImportPolicies.IsUnknown():
+		importPoliciesVal = types.ListUnknown(types.StringType)
+	case v.ImportPolicies.IsNull():
+		importPoliciesVal = types.ListNull(types.StringType)
+	default:
+		var d diag.Diagnostics
+		importPoliciesVal, d = types.ListValue(types.StringType, v.ImportPolicies.Elements())
+		diags.Append(d...)
+	}
+
+	if diags.HasError() {
+		return types.ObjectUnknown(map[string]attr.Type{
+			"advertise_ipv6_next_hops": basetypes.BoolType{},
+			"enabled":                  basetypes.BoolType{},
+			"export_policies": basetypes.ListType{
+				ElemType: types.StringType,
+			},
+			"import_policies": basetypes.ListType{
+				ElemType: types.StringType,
+			},
+			"inter_asvpn": basetypes.BoolType{},
+			"multipath": basetypes.ObjectType{
+				AttrTypes: Multipath2Value{}.AttributeTypes(ctx),
+			},
+			"rapid_update":      basetypes.BoolType{},
+			"retain_all_routes": basetypes.BoolType{},
+		}), diags
+	}
+
 	attributeTypes := map[string]attr.Type{
 		"advertise_ipv6_next_hops": basetypes.BoolType{},
 		"enabled":                  basetypes.BoolType{},
-		"inter_asvpn":              basetypes.BoolType{},
+		"export_policies": basetypes.ListType{
+			ElemType: types.StringType,
+		},
+		"import_policies": basetypes.ListType{
+			ElemType: types.StringType,
+		},
+		"inter_asvpn": basetypes.BoolType{},
 		"multipath": basetypes.ObjectType{
 			AttrTypes: Multipath2Value{}.AttributeTypes(ctx),
 		},
@@ -6377,6 +7164,8 @@ func (v L2VpnEvpnValue) ToObjectValue(ctx context.Context) (basetypes.ObjectValu
 		map[string]attr.Value{
 			"advertise_ipv6_next_hops": v.AdvertiseIpv6NextHops,
 			"enabled":                  v.Enabled,
+			"export_policies":          exportPoliciesVal,
+			"import_policies":          importPoliciesVal,
 			"inter_asvpn":              v.InterAsvpn,
 			"multipath":                multipath2,
 			"rapid_update":             v.RapidUpdate,
@@ -6406,6 +7195,14 @@ func (v L2VpnEvpnValue) Equal(o attr.Value) bool {
 	}
 
 	if !v.Enabled.Equal(other.Enabled) {
+		return false
+	}
+
+	if !v.ExportPolicies.Equal(other.ExportPolicies) {
+		return false
+	}
+
+	if !v.ImportPolicies.Equal(other.ImportPolicies) {
 		return false
 	}
 
@@ -6440,7 +7237,13 @@ func (v L2VpnEvpnValue) AttributeTypes(ctx context.Context) map[string]attr.Type
 	return map[string]attr.Type{
 		"advertise_ipv6_next_hops": basetypes.BoolType{},
 		"enabled":                  basetypes.BoolType{},
-		"inter_asvpn":              basetypes.BoolType{},
+		"export_policies": basetypes.ListType{
+			ElemType: types.StringType,
+		},
+		"import_policies": basetypes.ListType{
+			ElemType: types.StringType,
+		},
+		"inter_asvpn": basetypes.BoolType{},
 		"multipath": basetypes.ObjectType{
 			AttrTypes: Multipath2Value{}.AttributeTypes(ctx),
 		},
@@ -6889,6 +7692,42 @@ func (t VpnIpv4UnicastType) ValueFromObject(ctx context.Context, in basetypes.Ob
 			fmt.Sprintf(`enabled expected to be basetypes.BoolValue, was: %T`, enabledAttribute))
 	}
 
+	exportPoliciesAttribute, ok := attributes["export_policies"]
+
+	if !ok {
+		diags.AddError(
+			"Attribute Missing",
+			`export_policies is missing from object`)
+
+		return nil, diags
+	}
+
+	exportPoliciesVal, ok := exportPoliciesAttribute.(basetypes.ListValue)
+
+	if !ok {
+		diags.AddError(
+			"Attribute Wrong Type",
+			fmt.Sprintf(`export_policies expected to be basetypes.ListValue, was: %T`, exportPoliciesAttribute))
+	}
+
+	importPoliciesAttribute, ok := attributes["import_policies"]
+
+	if !ok {
+		diags.AddError(
+			"Attribute Missing",
+			`import_policies is missing from object`)
+
+		return nil, diags
+	}
+
+	importPoliciesVal, ok := importPoliciesAttribute.(basetypes.ListValue)
+
+	if !ok {
+		diags.AddError(
+			"Attribute Wrong Type",
+			fmt.Sprintf(`import_policies expected to be basetypes.ListValue, was: %T`, importPoliciesAttribute))
+	}
+
 	interAsvpnAttribute, ok := attributes["inter_asvpn"]
 
 	if !ok {
@@ -6968,6 +7807,8 @@ func (t VpnIpv4UnicastType) ValueFromObject(ctx context.Context, in basetypes.Ob
 	return VpnIpv4UnicastValue{
 		AdvertiseIpv6NextHops: advertiseIpv6NextHopsVal,
 		Enabled:               enabledVal,
+		ExportPolicies:        exportPoliciesVal,
+		ImportPolicies:        importPoliciesVal,
 		InterAsvpn:            interAsvpnVal,
 		RapidUpdate:           rapidUpdateVal,
 		ReceiveIpv6NextHops:   receiveIpv6NextHopsVal,
@@ -7075,6 +7916,42 @@ func NewVpnIpv4UnicastValue(attributeTypes map[string]attr.Type, attributes map[
 			fmt.Sprintf(`enabled expected to be basetypes.BoolValue, was: %T`, enabledAttribute))
 	}
 
+	exportPoliciesAttribute, ok := attributes["export_policies"]
+
+	if !ok {
+		diags.AddError(
+			"Attribute Missing",
+			`export_policies is missing from object`)
+
+		return NewVpnIpv4UnicastValueUnknown(), diags
+	}
+
+	exportPoliciesVal, ok := exportPoliciesAttribute.(basetypes.ListValue)
+
+	if !ok {
+		diags.AddError(
+			"Attribute Wrong Type",
+			fmt.Sprintf(`export_policies expected to be basetypes.ListValue, was: %T`, exportPoliciesAttribute))
+	}
+
+	importPoliciesAttribute, ok := attributes["import_policies"]
+
+	if !ok {
+		diags.AddError(
+			"Attribute Missing",
+			`import_policies is missing from object`)
+
+		return NewVpnIpv4UnicastValueUnknown(), diags
+	}
+
+	importPoliciesVal, ok := importPoliciesAttribute.(basetypes.ListValue)
+
+	if !ok {
+		diags.AddError(
+			"Attribute Wrong Type",
+			fmt.Sprintf(`import_policies expected to be basetypes.ListValue, was: %T`, importPoliciesAttribute))
+	}
+
 	interAsvpnAttribute, ok := attributes["inter_asvpn"]
 
 	if !ok {
@@ -7154,6 +8031,8 @@ func NewVpnIpv4UnicastValue(attributeTypes map[string]attr.Type, attributes map[
 	return VpnIpv4UnicastValue{
 		AdvertiseIpv6NextHops: advertiseIpv6NextHopsVal,
 		Enabled:               enabledVal,
+		ExportPolicies:        exportPoliciesVal,
+		ImportPolicies:        importPoliciesVal,
 		InterAsvpn:            interAsvpnVal,
 		RapidUpdate:           rapidUpdateVal,
 		ReceiveIpv6NextHops:   receiveIpv6NextHopsVal,
@@ -7232,6 +8111,8 @@ var _ basetypes.ObjectValuable = VpnIpv4UnicastValue{}
 type VpnIpv4UnicastValue struct {
 	AdvertiseIpv6NextHops basetypes.BoolValue `tfsdk:"advertise_ipv6_next_hops"`
 	Enabled               basetypes.BoolValue `tfsdk:"enabled"`
+	ExportPolicies        basetypes.ListValue `tfsdk:"export_policies"`
+	ImportPolicies        basetypes.ListValue `tfsdk:"import_policies"`
 	InterAsvpn            basetypes.BoolValue `tfsdk:"inter_asvpn"`
 	RapidUpdate           basetypes.BoolValue `tfsdk:"rapid_update"`
 	ReceiveIpv6NextHops   basetypes.BoolValue `tfsdk:"receive_ipv6_next_hops"`
@@ -7240,13 +8121,19 @@ type VpnIpv4UnicastValue struct {
 }
 
 func (v VpnIpv4UnicastValue) ToTerraformValue(ctx context.Context) (tftypes.Value, error) {
-	attrTypes := make(map[string]tftypes.Type, 6)
+	attrTypes := make(map[string]tftypes.Type, 8)
 
 	var val tftypes.Value
 	var err error
 
 	attrTypes["advertise_ipv6_next_hops"] = basetypes.BoolType{}.TerraformType(ctx)
 	attrTypes["enabled"] = basetypes.BoolType{}.TerraformType(ctx)
+	attrTypes["export_policies"] = basetypes.ListType{
+		ElemType: types.StringType,
+	}.TerraformType(ctx)
+	attrTypes["import_policies"] = basetypes.ListType{
+		ElemType: types.StringType,
+	}.TerraformType(ctx)
 	attrTypes["inter_asvpn"] = basetypes.BoolType{}.TerraformType(ctx)
 	attrTypes["rapid_update"] = basetypes.BoolType{}.TerraformType(ctx)
 	attrTypes["receive_ipv6_next_hops"] = basetypes.BoolType{}.TerraformType(ctx)
@@ -7256,7 +8143,7 @@ func (v VpnIpv4UnicastValue) ToTerraformValue(ctx context.Context) (tftypes.Valu
 
 	switch v.state {
 	case attr.ValueStateKnown:
-		vals := make(map[string]tftypes.Value, 6)
+		vals := make(map[string]tftypes.Value, 8)
 
 		val, err = v.AdvertiseIpv6NextHops.ToTerraformValue(ctx)
 
@@ -7273,6 +8160,22 @@ func (v VpnIpv4UnicastValue) ToTerraformValue(ctx context.Context) (tftypes.Valu
 		}
 
 		vals["enabled"] = val
+
+		val, err = v.ExportPolicies.ToTerraformValue(ctx)
+
+		if err != nil {
+			return tftypes.NewValue(objectType, tftypes.UnknownValue), err
+		}
+
+		vals["export_policies"] = val
+
+		val, err = v.ImportPolicies.ToTerraformValue(ctx)
+
+		if err != nil {
+			return tftypes.NewValue(objectType, tftypes.UnknownValue), err
+		}
+
+		vals["import_policies"] = val
 
 		val, err = v.InterAsvpn.ToTerraformValue(ctx)
 
@@ -7335,13 +8238,77 @@ func (v VpnIpv4UnicastValue) String() string {
 func (v VpnIpv4UnicastValue) ToObjectValue(ctx context.Context) (basetypes.ObjectValue, diag.Diagnostics) {
 	var diags diag.Diagnostics
 
+	var exportPoliciesVal basetypes.ListValue
+	switch {
+	case v.ExportPolicies.IsUnknown():
+		exportPoliciesVal = types.ListUnknown(types.StringType)
+	case v.ExportPolicies.IsNull():
+		exportPoliciesVal = types.ListNull(types.StringType)
+	default:
+		var d diag.Diagnostics
+		exportPoliciesVal, d = types.ListValue(types.StringType, v.ExportPolicies.Elements())
+		diags.Append(d...)
+	}
+
+	if diags.HasError() {
+		return types.ObjectUnknown(map[string]attr.Type{
+			"advertise_ipv6_next_hops": basetypes.BoolType{},
+			"enabled":                  basetypes.BoolType{},
+			"export_policies": basetypes.ListType{
+				ElemType: types.StringType,
+			},
+			"import_policies": basetypes.ListType{
+				ElemType: types.StringType,
+			},
+			"inter_asvpn":            basetypes.BoolType{},
+			"rapid_update":           basetypes.BoolType{},
+			"receive_ipv6_next_hops": basetypes.BoolType{},
+			"retain_all_routes":      basetypes.BoolType{},
+		}), diags
+	}
+
+	var importPoliciesVal basetypes.ListValue
+	switch {
+	case v.ImportPolicies.IsUnknown():
+		importPoliciesVal = types.ListUnknown(types.StringType)
+	case v.ImportPolicies.IsNull():
+		importPoliciesVal = types.ListNull(types.StringType)
+	default:
+		var d diag.Diagnostics
+		importPoliciesVal, d = types.ListValue(types.StringType, v.ImportPolicies.Elements())
+		diags.Append(d...)
+	}
+
+	if diags.HasError() {
+		return types.ObjectUnknown(map[string]attr.Type{
+			"advertise_ipv6_next_hops": basetypes.BoolType{},
+			"enabled":                  basetypes.BoolType{},
+			"export_policies": basetypes.ListType{
+				ElemType: types.StringType,
+			},
+			"import_policies": basetypes.ListType{
+				ElemType: types.StringType,
+			},
+			"inter_asvpn":            basetypes.BoolType{},
+			"rapid_update":           basetypes.BoolType{},
+			"receive_ipv6_next_hops": basetypes.BoolType{},
+			"retain_all_routes":      basetypes.BoolType{},
+		}), diags
+	}
+
 	attributeTypes := map[string]attr.Type{
 		"advertise_ipv6_next_hops": basetypes.BoolType{},
 		"enabled":                  basetypes.BoolType{},
-		"inter_asvpn":              basetypes.BoolType{},
-		"rapid_update":             basetypes.BoolType{},
-		"receive_ipv6_next_hops":   basetypes.BoolType{},
-		"retain_all_routes":        basetypes.BoolType{},
+		"export_policies": basetypes.ListType{
+			ElemType: types.StringType,
+		},
+		"import_policies": basetypes.ListType{
+			ElemType: types.StringType,
+		},
+		"inter_asvpn":            basetypes.BoolType{},
+		"rapid_update":           basetypes.BoolType{},
+		"receive_ipv6_next_hops": basetypes.BoolType{},
+		"retain_all_routes":      basetypes.BoolType{},
 	}
 
 	if v.IsNull() {
@@ -7357,6 +8324,8 @@ func (v VpnIpv4UnicastValue) ToObjectValue(ctx context.Context) (basetypes.Objec
 		map[string]attr.Value{
 			"advertise_ipv6_next_hops": v.AdvertiseIpv6NextHops,
 			"enabled":                  v.Enabled,
+			"export_policies":          exportPoliciesVal,
+			"import_policies":          importPoliciesVal,
 			"inter_asvpn":              v.InterAsvpn,
 			"rapid_update":             v.RapidUpdate,
 			"receive_ipv6_next_hops":   v.ReceiveIpv6NextHops,
@@ -7386,6 +8355,14 @@ func (v VpnIpv4UnicastValue) Equal(o attr.Value) bool {
 	}
 
 	if !v.Enabled.Equal(other.Enabled) {
+		return false
+	}
+
+	if !v.ExportPolicies.Equal(other.ExportPolicies) {
+		return false
+	}
+
+	if !v.ImportPolicies.Equal(other.ImportPolicies) {
 		return false
 	}
 
@@ -7420,10 +8397,16 @@ func (v VpnIpv4UnicastValue) AttributeTypes(ctx context.Context) map[string]attr
 	return map[string]attr.Type{
 		"advertise_ipv6_next_hops": basetypes.BoolType{},
 		"enabled":                  basetypes.BoolType{},
-		"inter_asvpn":              basetypes.BoolType{},
-		"rapid_update":             basetypes.BoolType{},
-		"receive_ipv6_next_hops":   basetypes.BoolType{},
-		"retain_all_routes":        basetypes.BoolType{},
+		"export_policies": basetypes.ListType{
+			ElemType: types.StringType,
+		},
+		"import_policies": basetypes.ListType{
+			ElemType: types.StringType,
+		},
+		"inter_asvpn":            basetypes.BoolType{},
+		"rapid_update":           basetypes.BoolType{},
+		"receive_ipv6_next_hops": basetypes.BoolType{},
+		"retain_all_routes":      basetypes.BoolType{},
 	}
 }
 
@@ -7468,6 +8451,42 @@ func (t VpnIpv6UnicastType) ValueFromObject(ctx context.Context, in basetypes.Ob
 		diags.AddError(
 			"Attribute Wrong Type",
 			fmt.Sprintf(`enabled expected to be basetypes.BoolValue, was: %T`, enabledAttribute))
+	}
+
+	exportPoliciesAttribute, ok := attributes["export_policies"]
+
+	if !ok {
+		diags.AddError(
+			"Attribute Missing",
+			`export_policies is missing from object`)
+
+		return nil, diags
+	}
+
+	exportPoliciesVal, ok := exportPoliciesAttribute.(basetypes.ListValue)
+
+	if !ok {
+		diags.AddError(
+			"Attribute Wrong Type",
+			fmt.Sprintf(`export_policies expected to be basetypes.ListValue, was: %T`, exportPoliciesAttribute))
+	}
+
+	importPoliciesAttribute, ok := attributes["import_policies"]
+
+	if !ok {
+		diags.AddError(
+			"Attribute Missing",
+			`import_policies is missing from object`)
+
+		return nil, diags
+	}
+
+	importPoliciesVal, ok := importPoliciesAttribute.(basetypes.ListValue)
+
+	if !ok {
+		diags.AddError(
+			"Attribute Wrong Type",
+			fmt.Sprintf(`import_policies expected to be basetypes.ListValue, was: %T`, importPoliciesAttribute))
 	}
 
 	interAsvpnAttribute, ok := attributes["inter_asvpn"]
@@ -7530,6 +8549,8 @@ func (t VpnIpv6UnicastType) ValueFromObject(ctx context.Context, in basetypes.Ob
 
 	return VpnIpv6UnicastValue{
 		Enabled:         enabledVal,
+		ExportPolicies:  exportPoliciesVal,
+		ImportPolicies:  importPoliciesVal,
 		InterAsvpn:      interAsvpnVal,
 		RapidUpdate:     rapidUpdateVal,
 		RetainAllRoutes: retainAllRoutesVal,
@@ -7618,6 +8639,42 @@ func NewVpnIpv6UnicastValue(attributeTypes map[string]attr.Type, attributes map[
 			fmt.Sprintf(`enabled expected to be basetypes.BoolValue, was: %T`, enabledAttribute))
 	}
 
+	exportPoliciesAttribute, ok := attributes["export_policies"]
+
+	if !ok {
+		diags.AddError(
+			"Attribute Missing",
+			`export_policies is missing from object`)
+
+		return NewVpnIpv6UnicastValueUnknown(), diags
+	}
+
+	exportPoliciesVal, ok := exportPoliciesAttribute.(basetypes.ListValue)
+
+	if !ok {
+		diags.AddError(
+			"Attribute Wrong Type",
+			fmt.Sprintf(`export_policies expected to be basetypes.ListValue, was: %T`, exportPoliciesAttribute))
+	}
+
+	importPoliciesAttribute, ok := attributes["import_policies"]
+
+	if !ok {
+		diags.AddError(
+			"Attribute Missing",
+			`import_policies is missing from object`)
+
+		return NewVpnIpv6UnicastValueUnknown(), diags
+	}
+
+	importPoliciesVal, ok := importPoliciesAttribute.(basetypes.ListValue)
+
+	if !ok {
+		diags.AddError(
+			"Attribute Wrong Type",
+			fmt.Sprintf(`import_policies expected to be basetypes.ListValue, was: %T`, importPoliciesAttribute))
+	}
+
 	interAsvpnAttribute, ok := attributes["inter_asvpn"]
 
 	if !ok {
@@ -7678,6 +8735,8 @@ func NewVpnIpv6UnicastValue(attributeTypes map[string]attr.Type, attributes map[
 
 	return VpnIpv6UnicastValue{
 		Enabled:         enabledVal,
+		ExportPolicies:  exportPoliciesVal,
+		ImportPolicies:  importPoliciesVal,
 		InterAsvpn:      interAsvpnVal,
 		RapidUpdate:     rapidUpdateVal,
 		RetainAllRoutes: retainAllRoutesVal,
@@ -7754,6 +8813,8 @@ var _ basetypes.ObjectValuable = VpnIpv6UnicastValue{}
 
 type VpnIpv6UnicastValue struct {
 	Enabled         basetypes.BoolValue `tfsdk:"enabled"`
+	ExportPolicies  basetypes.ListValue `tfsdk:"export_policies"`
+	ImportPolicies  basetypes.ListValue `tfsdk:"import_policies"`
 	InterAsvpn      basetypes.BoolValue `tfsdk:"inter_asvpn"`
 	RapidUpdate     basetypes.BoolValue `tfsdk:"rapid_update"`
 	RetainAllRoutes basetypes.BoolValue `tfsdk:"retain_all_routes"`
@@ -7761,12 +8822,18 @@ type VpnIpv6UnicastValue struct {
 }
 
 func (v VpnIpv6UnicastValue) ToTerraformValue(ctx context.Context) (tftypes.Value, error) {
-	attrTypes := make(map[string]tftypes.Type, 4)
+	attrTypes := make(map[string]tftypes.Type, 6)
 
 	var val tftypes.Value
 	var err error
 
 	attrTypes["enabled"] = basetypes.BoolType{}.TerraformType(ctx)
+	attrTypes["export_policies"] = basetypes.ListType{
+		ElemType: types.StringType,
+	}.TerraformType(ctx)
+	attrTypes["import_policies"] = basetypes.ListType{
+		ElemType: types.StringType,
+	}.TerraformType(ctx)
 	attrTypes["inter_asvpn"] = basetypes.BoolType{}.TerraformType(ctx)
 	attrTypes["rapid_update"] = basetypes.BoolType{}.TerraformType(ctx)
 	attrTypes["retain_all_routes"] = basetypes.BoolType{}.TerraformType(ctx)
@@ -7775,7 +8842,7 @@ func (v VpnIpv6UnicastValue) ToTerraformValue(ctx context.Context) (tftypes.Valu
 
 	switch v.state {
 	case attr.ValueStateKnown:
-		vals := make(map[string]tftypes.Value, 4)
+		vals := make(map[string]tftypes.Value, 6)
 
 		val, err = v.Enabled.ToTerraformValue(ctx)
 
@@ -7784,6 +8851,22 @@ func (v VpnIpv6UnicastValue) ToTerraformValue(ctx context.Context) (tftypes.Valu
 		}
 
 		vals["enabled"] = val
+
+		val, err = v.ExportPolicies.ToTerraformValue(ctx)
+
+		if err != nil {
+			return tftypes.NewValue(objectType, tftypes.UnknownValue), err
+		}
+
+		vals["export_policies"] = val
+
+		val, err = v.ImportPolicies.ToTerraformValue(ctx)
+
+		if err != nil {
+			return tftypes.NewValue(objectType, tftypes.UnknownValue), err
+		}
+
+		vals["import_policies"] = val
 
 		val, err = v.InterAsvpn.ToTerraformValue(ctx)
 
@@ -7838,8 +8921,68 @@ func (v VpnIpv6UnicastValue) String() string {
 func (v VpnIpv6UnicastValue) ToObjectValue(ctx context.Context) (basetypes.ObjectValue, diag.Diagnostics) {
 	var diags diag.Diagnostics
 
+	var exportPoliciesVal basetypes.ListValue
+	switch {
+	case v.ExportPolicies.IsUnknown():
+		exportPoliciesVal = types.ListUnknown(types.StringType)
+	case v.ExportPolicies.IsNull():
+		exportPoliciesVal = types.ListNull(types.StringType)
+	default:
+		var d diag.Diagnostics
+		exportPoliciesVal, d = types.ListValue(types.StringType, v.ExportPolicies.Elements())
+		diags.Append(d...)
+	}
+
+	if diags.HasError() {
+		return types.ObjectUnknown(map[string]attr.Type{
+			"enabled": basetypes.BoolType{},
+			"export_policies": basetypes.ListType{
+				ElemType: types.StringType,
+			},
+			"import_policies": basetypes.ListType{
+				ElemType: types.StringType,
+			},
+			"inter_asvpn":       basetypes.BoolType{},
+			"rapid_update":      basetypes.BoolType{},
+			"retain_all_routes": basetypes.BoolType{},
+		}), diags
+	}
+
+	var importPoliciesVal basetypes.ListValue
+	switch {
+	case v.ImportPolicies.IsUnknown():
+		importPoliciesVal = types.ListUnknown(types.StringType)
+	case v.ImportPolicies.IsNull():
+		importPoliciesVal = types.ListNull(types.StringType)
+	default:
+		var d diag.Diagnostics
+		importPoliciesVal, d = types.ListValue(types.StringType, v.ImportPolicies.Elements())
+		diags.Append(d...)
+	}
+
+	if diags.HasError() {
+		return types.ObjectUnknown(map[string]attr.Type{
+			"enabled": basetypes.BoolType{},
+			"export_policies": basetypes.ListType{
+				ElemType: types.StringType,
+			},
+			"import_policies": basetypes.ListType{
+				ElemType: types.StringType,
+			},
+			"inter_asvpn":       basetypes.BoolType{},
+			"rapid_update":      basetypes.BoolType{},
+			"retain_all_routes": basetypes.BoolType{},
+		}), diags
+	}
+
 	attributeTypes := map[string]attr.Type{
-		"enabled":           basetypes.BoolType{},
+		"enabled": basetypes.BoolType{},
+		"export_policies": basetypes.ListType{
+			ElemType: types.StringType,
+		},
+		"import_policies": basetypes.ListType{
+			ElemType: types.StringType,
+		},
 		"inter_asvpn":       basetypes.BoolType{},
 		"rapid_update":      basetypes.BoolType{},
 		"retain_all_routes": basetypes.BoolType{},
@@ -7857,6 +9000,8 @@ func (v VpnIpv6UnicastValue) ToObjectValue(ctx context.Context) (basetypes.Objec
 		attributeTypes,
 		map[string]attr.Value{
 			"enabled":           v.Enabled,
+			"export_policies":   exportPoliciesVal,
+			"import_policies":   importPoliciesVal,
 			"inter_asvpn":       v.InterAsvpn,
 			"rapid_update":      v.RapidUpdate,
 			"retain_all_routes": v.RetainAllRoutes,
@@ -7881,6 +9026,14 @@ func (v VpnIpv6UnicastValue) Equal(o attr.Value) bool {
 	}
 
 	if !v.Enabled.Equal(other.Enabled) {
+		return false
+	}
+
+	if !v.ExportPolicies.Equal(other.ExportPolicies) {
+		return false
+	}
+
+	if !v.ImportPolicies.Equal(other.ImportPolicies) {
 		return false
 	}
 
@@ -7909,10 +9062,717 @@ func (v VpnIpv6UnicastValue) Type(ctx context.Context) attr.Type {
 
 func (v VpnIpv6UnicastValue) AttributeTypes(ctx context.Context) map[string]attr.Type {
 	return map[string]attr.Type{
-		"enabled":           basetypes.BoolType{},
+		"enabled": basetypes.BoolType{},
+		"export_policies": basetypes.ListType{
+			ElemType: types.StringType,
+		},
+		"import_policies": basetypes.ListType{
+			ElemType: types.StringType,
+		},
 		"inter_asvpn":       basetypes.BoolType{},
 		"rapid_update":      basetypes.BoolType{},
 		"retain_all_routes": basetypes.BoolType{},
+	}
+}
+
+var _ basetypes.ObjectTypable = LoadBalancingType{}
+
+type LoadBalancingType struct {
+	basetypes.ObjectType
+}
+
+func (t LoadBalancingType) Equal(o attr.Type) bool {
+	other, ok := o.(LoadBalancingType)
+
+	if !ok {
+		return false
+	}
+
+	return t.ObjectType.Equal(other.ObjectType)
+}
+
+func (t LoadBalancingType) String() string {
+	return "LoadBalancingType"
+}
+
+func (t LoadBalancingType) ValueFromObject(ctx context.Context, in basetypes.ObjectValue) (basetypes.ObjectValuable, diag.Diagnostics) {
+	var diags diag.Diagnostics
+
+	attributes := in.Attributes()
+
+	dynamicAttribute, ok := attributes["dynamic"]
+
+	if !ok {
+		diags.AddError(
+			"Attribute Missing",
+			`dynamic is missing from object`)
+
+		return nil, diags
+	}
+
+	dynamicVal, ok := dynamicAttribute.(basetypes.ObjectValue)
+
+	if !ok {
+		diags.AddError(
+			"Attribute Wrong Type",
+			fmt.Sprintf(`dynamic expected to be basetypes.ObjectValue, was: %T`, dynamicAttribute))
+	}
+
+	if diags.HasError() {
+		return nil, diags
+	}
+
+	return LoadBalancingValue{
+		Dynamic: dynamicVal,
+		state:   attr.ValueStateKnown,
+	}, diags
+}
+
+func NewLoadBalancingValueNull() LoadBalancingValue {
+	return LoadBalancingValue{
+		state: attr.ValueStateNull,
+	}
+}
+
+func NewLoadBalancingValueUnknown() LoadBalancingValue {
+	return LoadBalancingValue{
+		state: attr.ValueStateUnknown,
+	}
+}
+
+func NewLoadBalancingValue(attributeTypes map[string]attr.Type, attributes map[string]attr.Value) (LoadBalancingValue, diag.Diagnostics) {
+	var diags diag.Diagnostics
+
+	// Reference: https://github.com/hashicorp/terraform-plugin-framework/issues/521
+	ctx := context.Background()
+
+	for name, attributeType := range attributeTypes {
+		attribute, ok := attributes[name]
+
+		if !ok {
+			diags.AddError(
+				"Missing LoadBalancingValue Attribute Value",
+				"While creating a LoadBalancingValue value, a missing attribute value was detected. "+
+					"A LoadBalancingValue must contain values for all attributes, even if null or unknown. "+
+					"This is always an issue with the provider and should be reported to the provider developers.\n\n"+
+					fmt.Sprintf("LoadBalancingValue Attribute Name (%s) Expected Type: %s", name, attributeType.String()),
+			)
+
+			continue
+		}
+
+		if !attributeType.Equal(attribute.Type(ctx)) {
+			diags.AddError(
+				"Invalid LoadBalancingValue Attribute Type",
+				"While creating a LoadBalancingValue value, an invalid attribute value was detected. "+
+					"A LoadBalancingValue must use a matching attribute type for the value. "+
+					"This is always an issue with the provider and should be reported to the provider developers.\n\n"+
+					fmt.Sprintf("LoadBalancingValue Attribute Name (%s) Expected Type: %s\n", name, attributeType.String())+
+					fmt.Sprintf("LoadBalancingValue Attribute Name (%s) Given Type: %s", name, attribute.Type(ctx)),
+			)
+		}
+	}
+
+	for name := range attributes {
+		_, ok := attributeTypes[name]
+
+		if !ok {
+			diags.AddError(
+				"Extra LoadBalancingValue Attribute Value",
+				"While creating a LoadBalancingValue value, an extra attribute value was detected. "+
+					"A LoadBalancingValue must not contain values beyond the expected attribute types. "+
+					"This is always an issue with the provider and should be reported to the provider developers.\n\n"+
+					fmt.Sprintf("Extra LoadBalancingValue Attribute Name: %s", name),
+			)
+		}
+	}
+
+	if diags.HasError() {
+		return NewLoadBalancingValueUnknown(), diags
+	}
+
+	dynamicAttribute, ok := attributes["dynamic"]
+
+	if !ok {
+		diags.AddError(
+			"Attribute Missing",
+			`dynamic is missing from object`)
+
+		return NewLoadBalancingValueUnknown(), diags
+	}
+
+	dynamicVal, ok := dynamicAttribute.(basetypes.ObjectValue)
+
+	if !ok {
+		diags.AddError(
+			"Attribute Wrong Type",
+			fmt.Sprintf(`dynamic expected to be basetypes.ObjectValue, was: %T`, dynamicAttribute))
+	}
+
+	if diags.HasError() {
+		return NewLoadBalancingValueUnknown(), diags
+	}
+
+	return LoadBalancingValue{
+		Dynamic: dynamicVal,
+		state:   attr.ValueStateKnown,
+	}, diags
+}
+
+func NewLoadBalancingValueMust(attributeTypes map[string]attr.Type, attributes map[string]attr.Value) LoadBalancingValue {
+	object, diags := NewLoadBalancingValue(attributeTypes, attributes)
+
+	if diags.HasError() {
+		// This could potentially be added to the diag package.
+		diagsStrings := make([]string, 0, len(diags))
+
+		for _, diagnostic := range diags {
+			diagsStrings = append(diagsStrings, fmt.Sprintf(
+				"%s | %s | %s",
+				diagnostic.Severity(),
+				diagnostic.Summary(),
+				diagnostic.Detail()))
+		}
+
+		panic("NewLoadBalancingValueMust received error(s): " + strings.Join(diagsStrings, "\n"))
+	}
+
+	return object
+}
+
+func (t LoadBalancingType) ValueFromTerraform(ctx context.Context, in tftypes.Value) (attr.Value, error) {
+	if in.Type() == nil {
+		return NewLoadBalancingValueNull(), nil
+	}
+
+	if !in.Type().Equal(t.TerraformType(ctx)) {
+		return nil, fmt.Errorf("expected %s, got %s", t.TerraformType(ctx), in.Type())
+	}
+
+	if !in.IsKnown() {
+		return NewLoadBalancingValueUnknown(), nil
+	}
+
+	if in.IsNull() {
+		return NewLoadBalancingValueNull(), nil
+	}
+
+	attributes := map[string]attr.Value{}
+
+	val := map[string]tftypes.Value{}
+
+	err := in.As(&val)
+
+	if err != nil {
+		return nil, err
+	}
+
+	for k, v := range val {
+		a, err := t.AttrTypes[k].ValueFromTerraform(ctx, v)
+
+		if err != nil {
+			return nil, err
+		}
+
+		attributes[k] = a
+	}
+
+	return NewLoadBalancingValueMust(LoadBalancingValue{}.AttributeTypes(ctx), attributes), nil
+}
+
+func (t LoadBalancingType) ValueType(ctx context.Context) attr.Value {
+	return LoadBalancingValue{}
+}
+
+var _ basetypes.ObjectValuable = LoadBalancingValue{}
+
+type LoadBalancingValue struct {
+	Dynamic basetypes.ObjectValue `tfsdk:"dynamic"`
+	state   attr.ValueState
+}
+
+func (v LoadBalancingValue) ToTerraformValue(ctx context.Context) (tftypes.Value, error) {
+	attrTypes := make(map[string]tftypes.Type, 1)
+
+	var val tftypes.Value
+	var err error
+
+	attrTypes["dynamic"] = basetypes.ObjectType{
+		AttrTypes: DynamicValue{}.AttributeTypes(ctx),
+	}.TerraformType(ctx)
+
+	objectType := tftypes.Object{AttributeTypes: attrTypes}
+
+	switch v.state {
+	case attr.ValueStateKnown:
+		vals := make(map[string]tftypes.Value, 1)
+
+		val, err = v.Dynamic.ToTerraformValue(ctx)
+
+		if err != nil {
+			return tftypes.NewValue(objectType, tftypes.UnknownValue), err
+		}
+
+		vals["dynamic"] = val
+
+		if err := tftypes.ValidateValue(objectType, vals); err != nil {
+			return tftypes.NewValue(objectType, tftypes.UnknownValue), err
+		}
+
+		return tftypes.NewValue(objectType, vals), nil
+	case attr.ValueStateNull:
+		return tftypes.NewValue(objectType, nil), nil
+	case attr.ValueStateUnknown:
+		return tftypes.NewValue(objectType, tftypes.UnknownValue), nil
+	default:
+		panic(fmt.Sprintf("unhandled Object state in ToTerraformValue: %s", v.state))
+	}
+}
+
+func (v LoadBalancingValue) IsNull() bool {
+	return v.state == attr.ValueStateNull
+}
+
+func (v LoadBalancingValue) IsUnknown() bool {
+	return v.state == attr.ValueStateUnknown
+}
+
+func (v LoadBalancingValue) String() string {
+	return "LoadBalancingValue"
+}
+
+func (v LoadBalancingValue) ToObjectValue(ctx context.Context) (basetypes.ObjectValue, diag.Diagnostics) {
+	var diags diag.Diagnostics
+
+	var dynamic basetypes.ObjectValue
+
+	if v.Dynamic.IsNull() {
+		dynamic = types.ObjectNull(
+			DynamicValue{}.AttributeTypes(ctx),
+		)
+	}
+
+	if v.Dynamic.IsUnknown() {
+		dynamic = types.ObjectUnknown(
+			DynamicValue{}.AttributeTypes(ctx),
+		)
+	}
+
+	if !v.Dynamic.IsNull() && !v.Dynamic.IsUnknown() {
+		dynamic = types.ObjectValueMust(
+			DynamicValue{}.AttributeTypes(ctx),
+			v.Dynamic.Attributes(),
+		)
+	}
+
+	attributeTypes := map[string]attr.Type{
+		"dynamic": basetypes.ObjectType{
+			AttrTypes: DynamicValue{}.AttributeTypes(ctx),
+		},
+	}
+
+	if v.IsNull() {
+		return types.ObjectNull(attributeTypes), diags
+	}
+
+	if v.IsUnknown() {
+		return types.ObjectUnknown(attributeTypes), diags
+	}
+
+	objVal, diags := types.ObjectValue(
+		attributeTypes,
+		map[string]attr.Value{
+			"dynamic": dynamic,
+		})
+
+	return objVal, diags
+}
+
+func (v LoadBalancingValue) Equal(o attr.Value) bool {
+	other, ok := o.(LoadBalancingValue)
+
+	if !ok {
+		return false
+	}
+
+	if v.state != other.state {
+		return false
+	}
+
+	if v.state != attr.ValueStateKnown {
+		return true
+	}
+
+	if !v.Dynamic.Equal(other.Dynamic) {
+		return false
+	}
+
+	return true
+}
+
+func (v LoadBalancingValue) Type(ctx context.Context) attr.Type {
+	return LoadBalancingType{
+		basetypes.ObjectType{
+			AttrTypes: v.AttributeTypes(ctx),
+		},
+	}
+}
+
+func (v LoadBalancingValue) AttributeTypes(ctx context.Context) map[string]attr.Type {
+	return map[string]attr.Type{
+		"dynamic": basetypes.ObjectType{
+			AttrTypes: DynamicValue{}.AttributeTypes(ctx),
+		},
+	}
+}
+
+var _ basetypes.ObjectTypable = DynamicType{}
+
+type DynamicType struct {
+	basetypes.ObjectType
+}
+
+func (t DynamicType) Equal(o attr.Type) bool {
+	other, ok := o.(DynamicType)
+
+	if !ok {
+		return false
+	}
+
+	return t.ObjectType.Equal(other.ObjectType)
+}
+
+func (t DynamicType) String() string {
+	return "DynamicType"
+}
+
+func (t DynamicType) ValueFromObject(ctx context.Context, in basetypes.ObjectValue) (basetypes.ObjectValuable, diag.Diagnostics) {
+	var diags diag.Diagnostics
+
+	attributes := in.Attributes()
+
+	prefixesAttribute, ok := attributes["prefixes"]
+
+	if !ok {
+		diags.AddError(
+			"Attribute Missing",
+			`prefixes is missing from object`)
+
+		return nil, diags
+	}
+
+	prefixesVal, ok := prefixesAttribute.(basetypes.ListValue)
+
+	if !ok {
+		diags.AddError(
+			"Attribute Wrong Type",
+			fmt.Sprintf(`prefixes expected to be basetypes.ListValue, was: %T`, prefixesAttribute))
+	}
+
+	if diags.HasError() {
+		return nil, diags
+	}
+
+	return DynamicValue{
+		Prefixes: prefixesVal,
+		state:    attr.ValueStateKnown,
+	}, diags
+}
+
+func NewDynamicValueNull() DynamicValue {
+	return DynamicValue{
+		state: attr.ValueStateNull,
+	}
+}
+
+func NewDynamicValueUnknown() DynamicValue {
+	return DynamicValue{
+		state: attr.ValueStateUnknown,
+	}
+}
+
+func NewDynamicValue(attributeTypes map[string]attr.Type, attributes map[string]attr.Value) (DynamicValue, diag.Diagnostics) {
+	var diags diag.Diagnostics
+
+	// Reference: https://github.com/hashicorp/terraform-plugin-framework/issues/521
+	ctx := context.Background()
+
+	for name, attributeType := range attributeTypes {
+		attribute, ok := attributes[name]
+
+		if !ok {
+			diags.AddError(
+				"Missing DynamicValue Attribute Value",
+				"While creating a DynamicValue value, a missing attribute value was detected. "+
+					"A DynamicValue must contain values for all attributes, even if null or unknown. "+
+					"This is always an issue with the provider and should be reported to the provider developers.\n\n"+
+					fmt.Sprintf("DynamicValue Attribute Name (%s) Expected Type: %s", name, attributeType.String()),
+			)
+
+			continue
+		}
+
+		if !attributeType.Equal(attribute.Type(ctx)) {
+			diags.AddError(
+				"Invalid DynamicValue Attribute Type",
+				"While creating a DynamicValue value, an invalid attribute value was detected. "+
+					"A DynamicValue must use a matching attribute type for the value. "+
+					"This is always an issue with the provider and should be reported to the provider developers.\n\n"+
+					fmt.Sprintf("DynamicValue Attribute Name (%s) Expected Type: %s\n", name, attributeType.String())+
+					fmt.Sprintf("DynamicValue Attribute Name (%s) Given Type: %s", name, attribute.Type(ctx)),
+			)
+		}
+	}
+
+	for name := range attributes {
+		_, ok := attributeTypes[name]
+
+		if !ok {
+			diags.AddError(
+				"Extra DynamicValue Attribute Value",
+				"While creating a DynamicValue value, an extra attribute value was detected. "+
+					"A DynamicValue must not contain values beyond the expected attribute types. "+
+					"This is always an issue with the provider and should be reported to the provider developers.\n\n"+
+					fmt.Sprintf("Extra DynamicValue Attribute Name: %s", name),
+			)
+		}
+	}
+
+	if diags.HasError() {
+		return NewDynamicValueUnknown(), diags
+	}
+
+	prefixesAttribute, ok := attributes["prefixes"]
+
+	if !ok {
+		diags.AddError(
+			"Attribute Missing",
+			`prefixes is missing from object`)
+
+		return NewDynamicValueUnknown(), diags
+	}
+
+	prefixesVal, ok := prefixesAttribute.(basetypes.ListValue)
+
+	if !ok {
+		diags.AddError(
+			"Attribute Wrong Type",
+			fmt.Sprintf(`prefixes expected to be basetypes.ListValue, was: %T`, prefixesAttribute))
+	}
+
+	if diags.HasError() {
+		return NewDynamicValueUnknown(), diags
+	}
+
+	return DynamicValue{
+		Prefixes: prefixesVal,
+		state:    attr.ValueStateKnown,
+	}, diags
+}
+
+func NewDynamicValueMust(attributeTypes map[string]attr.Type, attributes map[string]attr.Value) DynamicValue {
+	object, diags := NewDynamicValue(attributeTypes, attributes)
+
+	if diags.HasError() {
+		// This could potentially be added to the diag package.
+		diagsStrings := make([]string, 0, len(diags))
+
+		for _, diagnostic := range diags {
+			diagsStrings = append(diagsStrings, fmt.Sprintf(
+				"%s | %s | %s",
+				diagnostic.Severity(),
+				diagnostic.Summary(),
+				diagnostic.Detail()))
+		}
+
+		panic("NewDynamicValueMust received error(s): " + strings.Join(diagsStrings, "\n"))
+	}
+
+	return object
+}
+
+func (t DynamicType) ValueFromTerraform(ctx context.Context, in tftypes.Value) (attr.Value, error) {
+	if in.Type() == nil {
+		return NewDynamicValueNull(), nil
+	}
+
+	if !in.Type().Equal(t.TerraformType(ctx)) {
+		return nil, fmt.Errorf("expected %s, got %s", t.TerraformType(ctx), in.Type())
+	}
+
+	if !in.IsKnown() {
+		return NewDynamicValueUnknown(), nil
+	}
+
+	if in.IsNull() {
+		return NewDynamicValueNull(), nil
+	}
+
+	attributes := map[string]attr.Value{}
+
+	val := map[string]tftypes.Value{}
+
+	err := in.As(&val)
+
+	if err != nil {
+		return nil, err
+	}
+
+	for k, v := range val {
+		a, err := t.AttrTypes[k].ValueFromTerraform(ctx, v)
+
+		if err != nil {
+			return nil, err
+		}
+
+		attributes[k] = a
+	}
+
+	return NewDynamicValueMust(DynamicValue{}.AttributeTypes(ctx), attributes), nil
+}
+
+func (t DynamicType) ValueType(ctx context.Context) attr.Value {
+	return DynamicValue{}
+}
+
+var _ basetypes.ObjectValuable = DynamicValue{}
+
+type DynamicValue struct {
+	Prefixes basetypes.ListValue `tfsdk:"prefixes"`
+	state    attr.ValueState
+}
+
+func (v DynamicValue) ToTerraformValue(ctx context.Context) (tftypes.Value, error) {
+	attrTypes := make(map[string]tftypes.Type, 1)
+
+	var val tftypes.Value
+	var err error
+
+	attrTypes["prefixes"] = basetypes.ListType{
+		ElemType: types.StringType,
+	}.TerraformType(ctx)
+
+	objectType := tftypes.Object{AttributeTypes: attrTypes}
+
+	switch v.state {
+	case attr.ValueStateKnown:
+		vals := make(map[string]tftypes.Value, 1)
+
+		val, err = v.Prefixes.ToTerraformValue(ctx)
+
+		if err != nil {
+			return tftypes.NewValue(objectType, tftypes.UnknownValue), err
+		}
+
+		vals["prefixes"] = val
+
+		if err := tftypes.ValidateValue(objectType, vals); err != nil {
+			return tftypes.NewValue(objectType, tftypes.UnknownValue), err
+		}
+
+		return tftypes.NewValue(objectType, vals), nil
+	case attr.ValueStateNull:
+		return tftypes.NewValue(objectType, nil), nil
+	case attr.ValueStateUnknown:
+		return tftypes.NewValue(objectType, tftypes.UnknownValue), nil
+	default:
+		panic(fmt.Sprintf("unhandled Object state in ToTerraformValue: %s", v.state))
+	}
+}
+
+func (v DynamicValue) IsNull() bool {
+	return v.state == attr.ValueStateNull
+}
+
+func (v DynamicValue) IsUnknown() bool {
+	return v.state == attr.ValueStateUnknown
+}
+
+func (v DynamicValue) String() string {
+	return "DynamicValue"
+}
+
+func (v DynamicValue) ToObjectValue(ctx context.Context) (basetypes.ObjectValue, diag.Diagnostics) {
+	var diags diag.Diagnostics
+
+	var prefixesVal basetypes.ListValue
+	switch {
+	case v.Prefixes.IsUnknown():
+		prefixesVal = types.ListUnknown(types.StringType)
+	case v.Prefixes.IsNull():
+		prefixesVal = types.ListNull(types.StringType)
+	default:
+		var d diag.Diagnostics
+		prefixesVal, d = types.ListValue(types.StringType, v.Prefixes.Elements())
+		diags.Append(d...)
+	}
+
+	if diags.HasError() {
+		return types.ObjectUnknown(map[string]attr.Type{
+			"prefixes": basetypes.ListType{
+				ElemType: types.StringType,
+			},
+		}), diags
+	}
+
+	attributeTypes := map[string]attr.Type{
+		"prefixes": basetypes.ListType{
+			ElemType: types.StringType,
+		},
+	}
+
+	if v.IsNull() {
+		return types.ObjectNull(attributeTypes), diags
+	}
+
+	if v.IsUnknown() {
+		return types.ObjectUnknown(attributeTypes), diags
+	}
+
+	objVal, diags := types.ObjectValue(
+		attributeTypes,
+		map[string]attr.Value{
+			"prefixes": prefixesVal,
+		})
+
+	return objVal, diags
+}
+
+func (v DynamicValue) Equal(o attr.Value) bool {
+	other, ok := o.(DynamicValue)
+
+	if !ok {
+		return false
+	}
+
+	if v.state != other.state {
+		return false
+	}
+
+	if v.state != attr.ValueStateKnown {
+		return true
+	}
+
+	if !v.Prefixes.Equal(other.Prefixes) {
+		return false
+	}
+
+	return true
+}
+
+func (v DynamicValue) Type(ctx context.Context) attr.Type {
+	return DynamicType{
+		basetypes.ObjectType{
+			AttrTypes: v.AttributeTypes(ctx),
+		},
+	}
+}
+
+func (v DynamicValue) AttributeTypes(ctx context.Context) map[string]attr.Type {
+	return map[string]attr.Type{
+		"prefixes": basetypes.ListType{
+			ElemType: types.StringType,
+		},
 	}
 }
 

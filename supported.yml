@@ -11,6 +11,12 @@ datasources:
   - model_name: default_interface
     oas_endpoint: /apps/routing.eda.nokia.com/v1/namespaces/{namespace}/defaultinterfaces/{name}
     oas_schema: com.nokia.eda.routing.v1.DefaultInterface
+  - model_name: default_loopback_interface_list
+    oas_endpoint: /apps/routing.eda.nokia.com/v1/namespaces/{namespace}/defaultloopbackinterfaces
+    oas_schema: com.nokia.eda.routing.v1.DefaultLoopbackInterfaceList
+  - model_name: default_loopback_interface
+    oas_endpoint: /apps/routing.eda.nokia.com/v1/namespaces/{namespace}/defaultloopbackinterfaces/{name}
+    oas_schema: com.nokia.eda.routing.v1.DefaultLoopbackInterface
   - model_name: default_router_list
     oas_endpoint: /apps/routing.eda.nokia.com/v1/namespaces/{namespace}/defaultrouters
     oas_schema: com.nokia.eda.routing.v1.DefaultRouterList
@@ -61,6 +67,9 @@ resources:
   - model_name: default_interface
     oas_endpoint: /apps/routing.eda.nokia.com/v1/namespaces/{namespace}/defaultinterfaces
     oas_schema: com.nokia.eda.routing.v1.DefaultInterface
+  - model_name: default_loopback_interface
+    oas_endpoint: /apps/routing.eda.nokia.com/v1/namespaces/{namespace}/defaultloopbackinterfaces
+    oas_schema: com.nokia.eda.routing.v1.DefaultLoopbackInterface
   - model_name: default_router
     oas_endpoint: /apps/routing.eda.nokia.com/v1/namespaces/{namespace}/defaultrouters
     oas_schema: com.nokia.eda.routing.v1.DefaultRouter
@@ -93,6 +102,8 @@ qualified:
       get: /apps/routing.eda.nokia.com/v1/_ui/{pathname}
     - oas_schema: com.nokia.eda.routing.v1.DefaultInterface_DeletedResources
       get: /apps/routing.eda.nokia.com/v1/namespaces/{namespace}/defaultinterfaces/_deleted
+    - oas_schema: com.nokia.eda.routing.v1.DefaultLoopbackInterface_DeletedResources
+      get: /apps/routing.eda.nokia.com/v1/namespaces/{namespace}/defaultloopbackinterfaces/_deleted
     - oas_schema: com.nokia.eda.routing.v1.DefaultRouter_DeletedResources
       get: /apps/routing.eda.nokia.com/v1/namespaces/{namespace}/defaultrouters/_deleted
     - oas_schema: com.nokia.eda.routing.v1.Drain_DeletedResources

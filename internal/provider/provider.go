@@ -266,6 +266,8 @@ func (p *routingProvider) DataSources(ctx context.Context) []func() datasource.D
 		NewAttachmentLookupListDataSource,
 		NewDefaultInterfaceDataSource,
 		NewDefaultInterfaceListDataSource,
+		NewDefaultLoopbackInterfaceDataSource,
+		NewDefaultLoopbackInterfaceListDataSource,
 		NewDefaultRouterDataSource,
 		NewDefaultRouterListDataSource,
 		NewDrainDataSource,
@@ -287,6 +289,7 @@ func (p *routingProvider) Resources(ctx context.Context) []func() resource.Resou
 	return []func() resource.Resource{
 		NewAttachmentLookupResource,
 		NewDefaultInterfaceResource,
+		NewDefaultLoopbackInterfaceResource,
 		NewDefaultRouterResource,
 		NewDrainResource,
 		NewRouteLookupResource,

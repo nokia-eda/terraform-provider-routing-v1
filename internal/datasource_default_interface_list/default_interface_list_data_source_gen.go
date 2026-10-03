@@ -106,32 +106,32 @@ func DefaultInterfaceListDataSourceSchema(ctx context.Context) schema.Schema {
 								"bfd": schema.SingleNestedAttribute{
 									Attributes: map[string]schema.Attribute{
 										"desired_min_transmit_int_ms": schema.Int64Attribute{
-											Optional:            true,
+											Computed:            true,
 											Description:         "The minimum interval in milliseconds between transmission of BFD control packets.",
 											MarkdownDescription: "The minimum interval in milliseconds between transmission of BFD control packets.",
 										},
 										"detection_multiplier": schema.Int64Attribute{
-											Optional:            true,
+											Computed:            true,
 											Description:         "The number of packets that must be missed to declare this session as down.",
 											MarkdownDescription: "The number of packets that must be missed to declare this session as down.",
 										},
 										"enabled": schema.BoolAttribute{
-											Optional:            true,
+											Computed:            true,
 											Description:         "Enables Biforward Detection.",
 											MarkdownDescription: "Enables Biforward Detection.",
 										},
 										"required_min_echo_receive_int_ms": schema.Int64Attribute{
-											Optional:            true,
+											Computed:            true,
 											Description:         "The minimum interval between echo packets the local node can receive.",
 											MarkdownDescription: "The minimum interval between echo packets the local node can receive.",
 										},
 										"required_min_receive_int_ms": schema.Int64Attribute{
-											Optional:            true,
+											Computed:            true,
 											Description:         "The minimum interval in milliseconds between received BFD control packets that this system should support.",
 											MarkdownDescription: "The minimum interval in milliseconds between received BFD control packets that this system should support.",
 										},
 										"ttl": schema.Int64Attribute{
-											Optional:            true,
+											Computed:            true,
 											Description:         "Sets custom IP TTL or Hop Limit for multi-hop BFD sessions packets. Not applicable to single-hop BFD sessions.",
 											MarkdownDescription: "Sets custom IP TTL or Hop Limit for multi-hop BFD sessions packets. Not applicable to single-hop BFD sessions.",
 										},
@@ -141,27 +141,27 @@ func DefaultInterfaceListDataSourceSchema(ctx context.Context) schema.Schema {
 											AttrTypes: BfdValue{}.AttributeTypes(ctx),
 										},
 									},
-									Optional:            true,
+									Computed:            true,
 									Description:         "Enable or disable BFD on this DefaultInterface.",
 									MarkdownDescription: "Enable or disable BFD on this DefaultInterface.",
 								},
 								"default_router": schema.StringAttribute{
-									Optional:            true,
+									Computed:            true,
 									Description:         "Reference to a DefaultRouter.",
 									MarkdownDescription: "Reference to a DefaultRouter.",
 								},
 								"description": schema.StringAttribute{
-									Optional:            true,
+									Computed:            true,
 									Description:         "The description of the DefaultInterface.",
 									MarkdownDescription: "The description of the DefaultInterface.",
 								},
 								"interface": schema.StringAttribute{
-									Optional:            true,
+									Computed:            true,
 									Description:         "Reference to an Interface to use for attachment.",
 									MarkdownDescription: "Reference to an Interface to use for attachment.",
 								},
 								"ip_mtu": schema.Int64Attribute{
-									Optional:            true,
+									Computed:            true,
 									Description:         "Set the IP MTU for the DefaultInterface.",
 									MarkdownDescription: "Set the IP MTU for the DefaultInterface.",
 								},
@@ -169,12 +169,12 @@ func DefaultInterfaceListDataSourceSchema(ctx context.Context) schema.Schema {
 									NestedObject: schema.NestedAttributeObject{
 										Attributes: map[string]schema.Attribute{
 											"ip_prefix": schema.StringAttribute{
-												Optional:            true,
+												Computed:            true,
 												Description:         "IP Address and prefix length in CIDR notation.",
 												MarkdownDescription: "IP Address and prefix length in CIDR notation.",
 											},
 											"primary": schema.BoolAttribute{
-												Optional:            true,
+												Computed:            true,
 												Description:         "Indicates which address to use as primary.",
 												MarkdownDescription: "Indicates which address to use as primary.",
 											},
@@ -185,7 +185,7 @@ func DefaultInterfaceListDataSourceSchema(ctx context.Context) schema.Schema {
 											},
 										},
 									},
-									Optional:            true,
+									Computed:            true,
 									Description:         "List of IPv4 addresses in ip/mask form, e.g., 192.168.0.1/24.",
 									MarkdownDescription: "List of IPv4 addresses in ip/mask form, e.g., 192.168.0.1/24.",
 								},
@@ -193,12 +193,12 @@ func DefaultInterfaceListDataSourceSchema(ctx context.Context) schema.Schema {
 									NestedObject: schema.NestedAttributeObject{
 										Attributes: map[string]schema.Attribute{
 											"ip_prefix": schema.StringAttribute{
-												Optional:            true,
+												Computed:            true,
 												Description:         "IP Address and prefix length in CIDR notation.",
 												MarkdownDescription: "IP Address and prefix length in CIDR notation.",
 											},
 											"primary": schema.BoolAttribute{
-												Optional:            true,
+												Computed:            true,
 												Description:         "Indicates which address to use as primary.",
 												MarkdownDescription: "Indicates which address to use as primary.",
 											},
@@ -209,22 +209,22 @@ func DefaultInterfaceListDataSourceSchema(ctx context.Context) schema.Schema {
 											},
 										},
 									},
-									Optional:            true,
+									Computed:            true,
 									Description:         "List of IPv6 addresses in ip/mask form, e.g., fc00::1/120.",
 									MarkdownDescription: "List of IPv6 addresses in ip/mask form, e.g., fc00::1/120.",
 								},
 								"subinterface_index": schema.Int64Attribute{
-									Optional:            true,
+									Computed:            true,
 									Description:         "Subinterface index to use with this DefaultInterface. Ignored for platforms that do not support subinterface index",
 									MarkdownDescription: "Subinterface index to use with this DefaultInterface. Ignored for platforms that do not support subinterface index",
 								},
 								"unnumbered": schema.StringAttribute{
-									Optional:            true,
+									Computed:            true,
 									Description:         "Enables the use of unnumbered interfaces on the ISL. For IPv6, no IP address are configured on the sub-interface and only the link local address will be used. If any allocation pool is specified for IPv6 that will take precedence and IPs will be assigned to the interfaces.  When using eBGP for an underlay protocol, the DefaultInterfaces which are a part of the ISL will be added to the BGP dynamic neighbor list.",
 									MarkdownDescription: "Enables the use of unnumbered interfaces on the ISL. For IPv6, no IP address are configured on the sub-interface and only the link local address will be used. If any allocation pool is specified for IPv6 that will take precedence and IPs will be assigned to the interfaces.  When using eBGP for an underlay protocol, the DefaultInterfaces which are a part of the ISL will be added to the BGP dynamic neighbor list.",
 								},
 								"vlan_id": schema.Int64Attribute{
-									Optional:            true,
+									Computed:            true,
 									Description:         "VLAN to use with this DefaultInterface.",
 									MarkdownDescription: "VLAN to use with this DefaultInterface.",
 								},
@@ -234,7 +234,7 @@ func DefaultInterfaceListDataSourceSchema(ctx context.Context) schema.Schema {
 									AttrTypes: SpecValue{}.AttributeTypes(ctx),
 								},
 							},
-							Optional:            true,
+							Computed:            true,
 							Description:         "DefaultInterface enables the configuration of default interfaces, including Interface references, DefaultRouter, VLAN IDs, IP MTU settings, and options for IPv4 and IPv6 addresses. It also supports unnumbered interfaces and BFD (Bidirectional Forwarding Detection) configuration.",
 							MarkdownDescription: "DefaultInterface enables the configuration of default interfaces, including Interface references, DefaultRouter, VLAN IDs, IP MTU settings, and options for IPv4 and IPv6 addresses. It also supports unnumbered interfaces and BFD (Bidirectional Forwarding Detection) configuration.",
 						},

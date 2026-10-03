@@ -128,12 +128,14 @@ func DrainResourceSchema(ctx context.Context) schema.Schema {
 					"default_router_selectors": schema.ListAttribute{
 						ElementType:         types.StringType,
 						Optional:            true,
+						Computed:            true,
 						Description:         "Selector to use when selecting DefaultRouters to drain.",
 						MarkdownDescription: "Selector to use when selecting DefaultRouters to drain.",
 					},
 					"default_routers": schema.ListAttribute{
 						ElementType:         types.StringType,
 						Optional:            true,
+						Computed:            true,
 						Description:         "Reference to DefaultRouters to drain.",
 						MarkdownDescription: "Reference to DefaultRouters to drain.",
 					},

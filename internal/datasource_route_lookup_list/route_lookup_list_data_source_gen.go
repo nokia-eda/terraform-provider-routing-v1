@@ -104,29 +104,29 @@ func RouteLookupListDataSourceSchema(ctx context.Context) schema.Schema {
 						"spec": schema.SingleNestedAttribute{
 							Attributes: map[string]schema.Attribute{
 								"address": schema.StringAttribute{
-									Optional:            true,
+									Computed:            true,
 									Description:         "Address to perform a lookup for.\nThis is a standard IPv4 or IPv6 address, excluding mask or prefix length, e.g. 12.0.0.1.",
 									MarkdownDescription: "Address to perform a lookup for.\nThis is a standard IPv4 or IPv6 address, excluding mask or prefix length, e.g. 12.0.0.1.",
 								},
 								"network_instance": schema.StringAttribute{
-									Optional:            true,
+									Computed:            true,
 									Description:         "Network Instance is the locally named network instance to use for the lookup.\nCan be omitted if the default network instance is to be used.",
 									MarkdownDescription: "Network Instance is the locally named network instance to use for the lookup.\nCan be omitted if the default network instance is to be used.",
 								},
 								"node_selectors": schema.ListAttribute{
 									ElementType:         types.StringType,
-									Optional:            true,
+									Computed:            true,
 									Description:         "Node Selectors is a list of node label selectors to execute lookups on.\nThis is a list of label expressions, e.g. [\"eda.nokia.com/role=leaf\", \"eda.nokia.com/region=us-west\"].",
 									MarkdownDescription: "Node Selectors is a list of node label selectors to execute lookups on.\nThis is a list of label expressions, e.g. [\"eda.nokia.com/role=leaf\", \"eda.nokia.com/region=us-west\"].",
 								},
 								"nodes": schema.ListAttribute{
 									ElementType:         types.StringType,
-									Optional:            true,
+									Computed:            true,
 									Description:         "Nodes is a list of node names to execute lookups on.",
 									MarkdownDescription: "Nodes is a list of node names to execute lookups on.",
 								},
 								"resolve": schema.BoolAttribute{
-									Optional:            true,
+									Computed:            true,
 									Description:         "Resolve indicates whether indirect next hops should be resolved.",
 									MarkdownDescription: "Resolve indicates whether indirect next hops should be resolved.",
 								},
@@ -136,7 +136,7 @@ func RouteLookupListDataSourceSchema(ctx context.Context) schema.Schema {
 									AttrTypes: SpecValue{}.AttributeTypes(ctx),
 								},
 							},
-							Optional:            true,
+							Computed:            true,
 							Description:         "This workflow is used to look up routes on a set of nodes.\nIt takes an address, and an optional list of nodes (or node selectors - a list of label expressions) to perform the lookup on,\nand returns the matching route, and the set of egress interfaces that would be used to reach it.",
 							MarkdownDescription: "This workflow is used to look up routes on a set of nodes.\nIt takes an address, and an optional list of nodes (or node selectors - a list of label expressions) to perform the lookup on,\nand returns the matching route, and the set of egress interfaces that would be used to reach it.",
 						},

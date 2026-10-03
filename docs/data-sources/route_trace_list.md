@@ -35,10 +35,6 @@ description: |-
 <a id="nestedatt--items"></a>
 ### Nested Schema for `items`
 
-Optional:
-
-- `spec` (Attributes) RouteTraceSpec defines the desired state of RouteTrace (see [below for nested schema](#nestedatt--items--spec))
-
 Read-Only:
 
 - `alarms` (Attributes) (see [below for nested schema](#nestedatt--items--alarms))
@@ -46,18 +42,8 @@ Read-Only:
 - `deviations` (Attributes) (see [below for nested schema](#nestedatt--items--deviations))
 - `kind` (String)
 - `metadata` (Attributes) (see [below for nested schema](#nestedatt--items--metadata))
+- `spec` (Attributes) RouteTraceSpec defines the desired state of RouteTrace (see [below for nested schema](#nestedatt--items--spec))
 - `status` (Attributes) RouteTraceStatus defines the observed state of RouteTrace (see [below for nested schema](#nestedatt--items--status))
-
-<a id="nestedatt--items--spec"></a>
-### Nested Schema for `items.spec`
-
-Optional:
-
-- `address` (String) This is a standard IPv4 or IPv6 address, excluding mask or prefix length, e.g. 12.0.0.1.
-- `network_instance` (String) Network Instance is the locally named network instance to use for the lookup.
-Can be omitted if the default network instance is to be used.
-- `node` (String) Node is the name of the node to execute lookups on.
-
 
 <a id="nestedatt--items--alarms"></a>
 ### Nested Schema for `items.alarms`
@@ -87,6 +73,17 @@ Read-Only:
 - `labels` (Map of String)
 - `name` (String)
 - `namespace` (String)
+
+
+<a id="nestedatt--items--spec"></a>
+### Nested Schema for `items.spec`
+
+Read-Only:
+
+- `address` (String) This is a standard IPv4 or IPv6 address, excluding mask or prefix length, e.g. 12.0.0.1.
+- `network_instance` (String) Network Instance is the locally named network instance to use for the lookup.
+Can be omitted if the default network instance is to be used.
+- `node` (String) Node is the name of the node to execute lookups on.
 
 
 <a id="nestedatt--items--status"></a>

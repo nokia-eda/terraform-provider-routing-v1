@@ -132,18 +132,21 @@ func RouteLookupResourceSchema(ctx context.Context) schema.Schema {
 					},
 					"network_instance": schema.StringAttribute{
 						Optional:            true,
+						Computed:            true,
 						Description:         "Network Instance is the locally named network instance to use for the lookup.\nCan be omitted if the default network instance is to be used.",
 						MarkdownDescription: "Network Instance is the locally named network instance to use for the lookup.\nCan be omitted if the default network instance is to be used.",
 					},
 					"node_selectors": schema.ListAttribute{
 						ElementType:         types.StringType,
 						Optional:            true,
+						Computed:            true,
 						Description:         "Node Selectors is a list of node label selectors to execute lookups on.\nThis is a list of label expressions, e.g. [\"eda.nokia.com/role=leaf\", \"eda.nokia.com/region=us-west\"].",
 						MarkdownDescription: "Node Selectors is a list of node label selectors to execute lookups on.\nThis is a list of label expressions, e.g. [\"eda.nokia.com/role=leaf\", \"eda.nokia.com/region=us-west\"].",
 					},
 					"nodes": schema.ListAttribute{
 						ElementType:         types.StringType,
 						Optional:            true,
+						Computed:            true,
 						Description:         "Nodes is a list of node names to execute lookups on.",
 						MarkdownDescription: "Nodes is a list of node names to execute lookups on.",
 					},

@@ -178,6 +178,7 @@ func SystemInterfaceResourceSchema(ctx context.Context) schema.Schema {
 							},
 							"ttl": schema.Int64Attribute{
 								Optional:            true,
+								Computed:            true,
 								Description:         "Sets custom IP TTL or Hop Limit for multi-hop BFD sessions packets. Not applicable to single-hop BFD sessions.",
 								MarkdownDescription: "Sets custom IP TTL or Hop Limit for multi-hop BFD sessions packets. Not applicable to single-hop BFD sessions.",
 								Validators: []validator.Int64{
@@ -191,6 +192,7 @@ func SystemInterfaceResourceSchema(ctx context.Context) schema.Schema {
 							},
 						},
 						Optional:            true,
+						Computed:            true,
 						Description:         "Enable or disable BFD on this SystemInterface.",
 						MarkdownDescription: "Enable or disable BFD on this SystemInterface.",
 					},
@@ -201,16 +203,19 @@ func SystemInterfaceResourceSchema(ctx context.Context) schema.Schema {
 					},
 					"description": schema.StringAttribute{
 						Optional:            true,
+						Computed:            true,
 						Description:         "The description of the SystemInterface.",
 						MarkdownDescription: "The description of the SystemInterface.",
 					},
 					"ipv4_address": schema.StringAttribute{
 						Optional:            true,
+						Computed:            true,
 						Description:         "IPv4 address in ip/mask form, e.g., 192.168.0.1/32.",
 						MarkdownDescription: "IPv4 address in ip/mask form, e.g., 192.168.0.1/32.",
 					},
 					"ipv6_address": schema.StringAttribute{
 						Optional:            true,
+						Computed:            true,
 						Description:         "IPv6 address in ip/mask form, e.g., fc00::1/128.",
 						MarkdownDescription: "IPv6 address in ip/mask form, e.g., fc00::1/128.",
 					},
@@ -231,6 +236,9 @@ func SystemInterfaceResourceSchema(ctx context.Context) schema.Schema {
 						Computed:            true,
 						Description:         "Indicates the health score of the SystemInterface.",
 						MarkdownDescription: "Indicates the health score of the SystemInterface.",
+						Validators: []validator.Int64{
+							int64validator.AtMost(100),
+						},
 					},
 					"health_score_reason": schema.StringAttribute{
 						Optional:            true,

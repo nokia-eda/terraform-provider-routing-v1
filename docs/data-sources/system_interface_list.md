@@ -35,10 +35,6 @@ description: |-
 <a id="nestedatt--items"></a>
 ### Nested Schema for `items`
 
-Optional:
-
-- `spec` (Attributes) SystemInterfaceSpec defines the desired state of SystemInterface (see [below for nested schema](#nestedatt--items--spec))
-
 Read-Only:
 
 - `alarms` (Attributes) (see [below for nested schema](#nestedatt--items--alarms))
@@ -46,32 +42,8 @@ Read-Only:
 - `deviations` (Attributes) (see [below for nested schema](#nestedatt--items--deviations))
 - `kind` (String)
 - `metadata` (Attributes) (see [below for nested schema](#nestedatt--items--metadata))
+- `spec` (Attributes) SystemInterfaceSpec defines the desired state of SystemInterface (see [below for nested schema](#nestedatt--items--spec))
 - `status` (Attributes) SystemInterfaceStatus defines the observed state of SystemInterface (see [below for nested schema](#nestedatt--items--status))
-
-<a id="nestedatt--items--spec"></a>
-### Nested Schema for `items.spec`
-
-Optional:
-
-- `bfd` (Attributes) Enable or disable BFD on this SystemInterface. (see [below for nested schema](#nestedatt--items--spec--bfd))
-- `default_router` (String) Reference to a DefaultRouter.
-- `description` (String) The description of the SystemInterface.
-- `ipv4_address` (String) IPv4 address in ip/mask form, e.g., 192.168.0.1/32.
-- `ipv6_address` (String) IPv6 address in ip/mask form, e.g., fc00::1/128.
-
-<a id="nestedatt--items--spec--bfd"></a>
-### Nested Schema for `items.spec.bfd`
-
-Optional:
-
-- `desired_min_transmit_int_ms` (Number) The minimum interval in milliseconds between transmission of BFD control packets.
-- `detection_multiplier` (Number) The number of packets that must be missed to declare this session as down.
-- `enabled` (Boolean) Enables Biforward Detection.
-- `required_min_echo_receive_int_ms` (Number) The minimum interval between echo packets the local node can receive.
-- `required_min_receive_int_ms` (Number) The minimum interval in milliseconds between received BFD control packets that this system should support.
-- `ttl` (Number) Sets custom IP TTL or Hop Limit for multi-hop BFD sessions packets. Not applicable to single-hop BFD sessions.
-
-
 
 <a id="nestedatt--items--alarms"></a>
 ### Nested Schema for `items.alarms`
@@ -101,6 +73,31 @@ Read-Only:
 - `labels` (Map of String)
 - `name` (String)
 - `namespace` (String)
+
+
+<a id="nestedatt--items--spec"></a>
+### Nested Schema for `items.spec`
+
+Read-Only:
+
+- `bfd` (Attributes) Enable or disable BFD on this SystemInterface. (see [below for nested schema](#nestedatt--items--spec--bfd))
+- `default_router` (String) Reference to a DefaultRouter.
+- `description` (String) The description of the SystemInterface.
+- `ipv4_address` (String) IPv4 address in ip/mask form, e.g., 192.168.0.1/32.
+- `ipv6_address` (String) IPv6 address in ip/mask form, e.g., fc00::1/128.
+
+<a id="nestedatt--items--spec--bfd"></a>
+### Nested Schema for `items.spec.bfd`
+
+Read-Only:
+
+- `desired_min_transmit_int_ms` (Number) The minimum interval in milliseconds between transmission of BFD control packets.
+- `detection_multiplier` (Number) The number of packets that must be missed to declare this session as down.
+- `enabled` (Boolean) Enables Biforward Detection.
+- `required_min_echo_receive_int_ms` (Number) The minimum interval between echo packets the local node can receive.
+- `required_min_receive_int_ms` (Number) The minimum interval in milliseconds between received BFD control packets that this system should support.
+- `ttl` (Number) Sets custom IP TTL or Hop Limit for multi-hop BFD sessions packets. Not applicable to single-hop BFD sessions.
+
 
 
 <a id="nestedatt--items--status"></a>

@@ -27,6 +27,16 @@ data_sources:
       path: /apps/routing.eda.nokia.com/v1/namespaces/{namespace}/defaultinterfaces
       method: GET
 
+  default_loopback_interface:
+    read:
+      path: /apps/routing.eda.nokia.com/v1/namespaces/{namespace}/defaultloopbackinterfaces/{name}
+      method: GET
+
+  default_loopback_interface_list:
+    read:
+      path: /apps/routing.eda.nokia.com/v1/namespaces/{namespace}/defaultloopbackinterfaces
+      method: GET
+
   default_router:
     read:
       path: /apps/routing.eda.nokia.com/v1/namespaces/{namespace}/defaultrouters/{name}
@@ -121,6 +131,20 @@ resources:
       method: PUT
     delete:
       path: /apps/routing.eda.nokia.com/v1/namespaces/{namespace}/defaultinterfaces/{name}
+      method: DELETE
+
+  default_loopback_interface:
+    create:
+      path: /apps/routing.eda.nokia.com/v1/namespaces/{namespace}/defaultloopbackinterfaces
+      method: POST
+    read:
+      path: /apps/routing.eda.nokia.com/v1/namespaces/{namespace}/defaultloopbackinterfaces/{name}
+      method: GET
+    update:
+      path: /apps/routing.eda.nokia.com/v1/namespaces/{namespace}/defaultloopbackinterfaces/{name}
+      method: PUT
+    delete:
+      path: /apps/routing.eda.nokia.com/v1/namespaces/{namespace}/defaultloopbackinterfaces/{name}
       method: DELETE
 
   default_router:

@@ -131,6 +131,7 @@ func RouteTraceResourceSchema(ctx context.Context) schema.Schema {
 					},
 					"network_instance": schema.StringAttribute{
 						Optional:            true,
+						Computed:            true,
 						Description:         "Network Instance is the locally named network instance to use for the lookup.\nCan be omitted if the default network instance is to be used.",
 						MarkdownDescription: "Network Instance is the locally named network instance to use for the lookup.\nCan be omitted if the default network instance is to be used.",
 					},

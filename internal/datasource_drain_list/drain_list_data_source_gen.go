@@ -105,18 +105,18 @@ func DrainListDataSourceSchema(ctx context.Context) schema.Schema {
 							Attributes: map[string]schema.Attribute{
 								"default_router_selectors": schema.ListAttribute{
 									ElementType:         types.StringType,
-									Optional:            true,
+									Computed:            true,
 									Description:         "Selector to use when selecting DefaultRouters to drain.",
 									MarkdownDescription: "Selector to use when selecting DefaultRouters to drain.",
 								},
 								"default_routers": schema.ListAttribute{
 									ElementType:         types.StringType,
-									Optional:            true,
+									Computed:            true,
 									Description:         "Reference to DefaultRouters to drain.",
 									MarkdownDescription: "Reference to DefaultRouters to drain.",
 								},
 								"enabled": schema.BoolAttribute{
-									Optional:            true,
+									Computed:            true,
 									Description:         "Enable this Drain.",
 									MarkdownDescription: "Enable this Drain.",
 								},
@@ -126,7 +126,7 @@ func DrainListDataSourceSchema(ctx context.Context) schema.Schema {
 									AttrTypes: SpecValue{}.AttributeTypes(ctx),
 								},
 							},
-							Optional:            true,
+							Computed:            true,
 							Description:         "Drain allows for the controlled disabling or draining of specific DefaultRouters, either by selecting them through labels or directly referencing them, ensuring traffic is safely rerouted or dropped before the routers are decommissioned.",
 							MarkdownDescription: "Drain allows for the controlled disabling or draining of specific DefaultRouters, either by selecting them through labels or directly referencing them, ensuring traffic is safely rerouted or dropped before the routers are decommissioned.",
 						},

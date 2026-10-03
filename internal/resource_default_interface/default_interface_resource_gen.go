@@ -178,6 +178,7 @@ func DefaultInterfaceResourceSchema(ctx context.Context) schema.Schema {
 							},
 							"ttl": schema.Int64Attribute{
 								Optional:            true,
+								Computed:            true,
 								Description:         "Sets custom IP TTL or Hop Limit for multi-hop BFD sessions packets. Not applicable to single-hop BFD sessions.",
 								MarkdownDescription: "Sets custom IP TTL or Hop Limit for multi-hop BFD sessions packets. Not applicable to single-hop BFD sessions.",
 								Validators: []validator.Int64{
@@ -191,6 +192,7 @@ func DefaultInterfaceResourceSchema(ctx context.Context) schema.Schema {
 							},
 						},
 						Optional:            true,
+						Computed:            true,
 						Description:         "Enable or disable BFD on this DefaultInterface.",
 						MarkdownDescription: "Enable or disable BFD on this DefaultInterface.",
 					},
@@ -201,6 +203,7 @@ func DefaultInterfaceResourceSchema(ctx context.Context) schema.Schema {
 					},
 					"description": schema.StringAttribute{
 						Optional:            true,
+						Computed:            true,
 						Description:         "The description of the DefaultInterface.",
 						MarkdownDescription: "The description of the DefaultInterface.",
 					},
@@ -211,6 +214,7 @@ func DefaultInterfaceResourceSchema(ctx context.Context) schema.Schema {
 					},
 					"ip_mtu": schema.Int64Attribute{
 						Optional:            true,
+						Computed:            true,
 						Description:         "Set the IP MTU for the DefaultInterface.",
 						MarkdownDescription: "Set the IP MTU for the DefaultInterface.",
 						Validators: []validator.Int64{
@@ -227,6 +231,7 @@ func DefaultInterfaceResourceSchema(ctx context.Context) schema.Schema {
 								},
 								"primary": schema.BoolAttribute{
 									Optional:            true,
+									Computed:            true,
 									Description:         "Indicates which address to use as primary.",
 									MarkdownDescription: "Indicates which address to use as primary.",
 								},
@@ -238,6 +243,7 @@ func DefaultInterfaceResourceSchema(ctx context.Context) schema.Schema {
 							},
 						},
 						Optional:            true,
+						Computed:            true,
 						Description:         "List of IPv4 addresses in ip/mask form, e.g., 192.168.0.1/24.",
 						MarkdownDescription: "List of IPv4 addresses in ip/mask form, e.g., 192.168.0.1/24.",
 					},
@@ -251,6 +257,7 @@ func DefaultInterfaceResourceSchema(ctx context.Context) schema.Schema {
 								},
 								"primary": schema.BoolAttribute{
 									Optional:            true,
+									Computed:            true,
 									Description:         "Indicates which address to use as primary.",
 									MarkdownDescription: "Indicates which address to use as primary.",
 								},
@@ -262,16 +269,19 @@ func DefaultInterfaceResourceSchema(ctx context.Context) schema.Schema {
 							},
 						},
 						Optional:            true,
+						Computed:            true,
 						Description:         "List of IPv6 addresses in ip/mask form, e.g., fc00::1/120.",
 						MarkdownDescription: "List of IPv6 addresses in ip/mask form, e.g., fc00::1/120.",
 					},
 					"subinterface_index": schema.Int64Attribute{
 						Optional:            true,
+						Computed:            true,
 						Description:         "Subinterface index to use with this DefaultInterface. Ignored for platforms that do not support subinterface index",
 						MarkdownDescription: "Subinterface index to use with this DefaultInterface. Ignored for platforms that do not support subinterface index",
 					},
 					"unnumbered": schema.StringAttribute{
 						Optional:            true,
+						Computed:            true,
 						Description:         "Enables the use of unnumbered interfaces on the ISL. For IPv6, no IP address are configured on the sub-interface and only the link local address will be used. If any allocation pool is specified for IPv6 that will take precedence and IPs will be assigned to the interfaces.  When using eBGP for an underlay protocol, the DefaultInterfaces which are a part of the ISL will be added to the BGP dynamic neighbor list.",
 						MarkdownDescription: "Enables the use of unnumbered interfaces on the ISL. For IPv6, no IP address are configured on the sub-interface and only the link local address will be used. If any allocation pool is specified for IPv6 that will take precedence and IPs will be assigned to the interfaces.  When using eBGP for an underlay protocol, the DefaultInterfaces which are a part of the ISL will be added to the BGP dynamic neighbor list.",
 						Validators: []validator.String{
@@ -282,6 +292,7 @@ func DefaultInterfaceResourceSchema(ctx context.Context) schema.Schema {
 					},
 					"vlan_id": schema.Int64Attribute{
 						Optional:            true,
+						Computed:            true,
 						Description:         "VLAN to use with this DefaultInterface.",
 						MarkdownDescription: "VLAN to use with this DefaultInterface.",
 						Validators: []validator.Int64{
@@ -305,6 +316,9 @@ func DefaultInterfaceResourceSchema(ctx context.Context) schema.Schema {
 						Computed:            true,
 						Description:         "Indicates the health score of the DefaultInterface.",
 						MarkdownDescription: "Indicates the health score of the DefaultInterface.",
+						Validators: []validator.Int64{
+							int64validator.AtMost(100),
+						},
 					},
 					"health_score_reason": schema.StringAttribute{
 						Optional:            true,
